@@ -1,6 +1,212 @@
 {
-  "updated_at": "2026-12-01T08:45:56.894651+09:00",
+  "updated_at": "2026-12-01T08:58:07.336806+09:00",
   "articles": [
+    {
+      "id": "4b69ac814678",
+      "title": "SK온, ESS 수주 확대…배터리사업 반등 이끌까",
+      "url": "http://www.datanews.co.kr/news/article.html?no=147902",
+      "summary": "SK온의 배터리사업이 낮은 가동률과 전기차(EV) 수요 부진으로 수익성 회복에 어려움을 겪고 있다. 다만 국내외 에너지저장장치(ESS) 수주가 이어지고 내년부터 납품을 본격화할 예정이어서, 가동률과 수익성을...",
+      "region": "Korea",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [
+        "SK온"
+      ],
+      "score": 5,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-01T08:56:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.063031+09:00"
+    },
+    {
+      "id": "5d2168d71ba1",
+      "title": "삼성SDI, 리튬보다 싼 '소금 배터리' 약점 잡았다···수명 18배 향상",
+      "url": "http://www.paxetv.com/news/articleView.html?idxno=288300",
+      "summary": "소듐은 리튬보다 원료가 훨씬 싸고 추운 곳에서도 성능이 좋아 에너지저장장치(ESS)와 정전 대비 전원장치 등의 차세대 소재로 주목받고 있지만, 같은 크기에 담을 수 있는 전기량이 적다는 약점이 있습니다. 삼성SDI는...",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "RawMaterial",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:56:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.066037+09:00"
+    },
+    {
+      "id": "8e7097e4aa6a",
+      "title": "[취재노트] 매출은 나오는데 현금이 없다…제조업 곳간 닫은 속내",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=905037",
+      "summary": "일부 라인은 에너지저장장치(ESS·전력망에 전기를 저장했다가 필요할 때 공급하는 설비) 전환으로 가동률을 57% 안팎까지 끌어올리며 간신히 숨을 고르고 있다. 가전과 디스플레이 역시 소비 위축과 물류·패널 비용 부담이...",
+      "region": "Global",
+      "application": "ESS",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:56:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.066141+09:00"
+    },
+    {
+      "id": "16a5c5acb8ed",
+      "title": "삼성SDI, '소금 배터리' 수명 18배로 늘렸다…상용화 난제 해결 실마리",
+      "url": "https://www.ziksir.com/news/articleView.html?idxno=155255",
+      "summary": "소듐은 리튬보다 원자재 가격이 낮고 저온 성능도 우수한 소재로 에너지저장장치(ESS)와 무정전전원장치(UPS)용 배터리에서 주목받고 있다. 다만 기존 소듐 이온 배터리는 리튬이온 배터리보다 에너지 밀도가 낮다.",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "RawMaterial",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:56:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.066245+09:00"
+    },
+    {
+      "id": "dc07f80a716f",
+      "title": "삼성SDI, '소금 배터리' 초박막층 코팅 신기술 개발",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=304141",
+      "summary": "소듐은 소금에서 쉽게 얻을 수 있어 리튬보다 원자재 가격이 저렴하고 저온 환경에서도 우수한 성능을 발휘해 최근 에너지저장장치(ESS)와 무정전전원장치(UPS)에서 차세대 소재로 주목받고 있다. 다만 기존의 소듐...",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "RawMaterial",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:52:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.066341+09:00"
+    },
+    {
+      "id": "5b7f5de41fca",
+      "title": "삼성SDI, 차세대 배터리 경쟁력 높인다…소듐 메탈 수명 개선 기술 확보",
+      "url": "https://www.etoday.co.kr/news/view/2655024",
+      "summary": "에너지저장장치(ESS)와 무정전전원장치(UPS) 등의 차세대 배터리 소재로 주목받고 있지만, 기존 소듐 이온 배터리는 리튬이온 배터리보다 에너지 밀도가 낮다는 한계가 있다. 삼성SDI가 개발 중인 무음극 소듐 메탈...",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "Anode",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:52:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.066440+09:00"
+    },
+    {
+      "id": "abd3e2ee39c5",
+      "title": "중국산 전기차 몰려오자... 국회 재경위, 전기차 생산세액공제 의결",
+      "url": "https://www.insight.co.kr/news/584210",
+      "summary": "정부는 지난 8월 발표한 세제개편안에서 태양광, 풍력, 이차전지, 반도체, 핵심 소재, 인공지능(AI) 로봇 부품 등 6개 분야를 공제 대상으로 제시했다. 당초 전기차는 공제 대상에 포함되지 않았으나 국회 논의 과정에서 국내...",
+      "region": "Korea",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "이차전지",
+      "published": "2026-12-01T08:52:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.067464+09:00"
+    },
+    {
+      "id": "6dfbfb82d4ad",
+      "title": "삼성SDI, 무음극 소듐 배터리 수명 개선 기술 개발...국제학술지 논문 게...",
+      "url": "https://hbnpress.com/news/view/1065570373600788",
+      "summary": "소듐 배터리는 에너지저장장치(ESS)와 무정전전원장치(UPS) 등에 활용할 수 있는 차세대 배터리로 연구되고 있다. 이번 기술은 무음극 구조의 에너지 밀도 확보와 수명 저하 문제를 함께 다루는 연구라는 점에서 의미가...",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "Anode",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:50:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.066548+09:00"
+    },
+    {
+      "id": "0dec57be6a6d",
+      "title": "[인사]한국기초과학지원연구원",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=01964726645674256&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+      "summary": "지능형 이차전지 연구단장 김해진 △방사광융합연구본부 행정지원2실장 김연세 △연구장비개발본부장 장기수 △연구장비개발본부 광분석장비개발연구부장 김동욱 △연구장비개발본부 물성분석장비개발연구부장...",
+      "region": "Korea",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 1,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "이차전지",
+      "published": "2026-12-01T08:50:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.067572+09:00"
+    },
+    {
+      "id": "99e41dbde6ae",
+      "title": "삼성SDI, 독자 코팅 기술로 차세대 소듐배터리 수명 늘렸다",
+      "url": "https://www.seoulfn.com/news/articleView.html?idxno=644417",
+      "summary": "기존 소듐이온배터리는 리튬이온배터리보다 원자재가 저렴하지만 에너지 밀도가 낮다. 이를 보완하려 음극재를 제거한 무음극 소듐메탈배터리가 개발되고 있으나, 충전 시 금속판 표면에 소듐이 불균일하게 쌓여...",
+      "region": "Korea",
+      "application": "Etc",
+      "material": "Anode",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "리튬이온 배터리",
+      "published": "2026-12-01T08:47:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.069648+09:00"
+    },
     {
       "id": "0849d40d3843",
       "title": "부산시, 부산형 앵커기업 3개사 첫 졸업…제조 AX·전환펀드 연계로 신...",
@@ -337,6 +543,28 @@
       "keyword": "이차전지",
       "published": "2026-12-01T08:22:00+09:00",
       "collected_at": "2026-12-01T08:45:56.553103+09:00"
+    },
+    {
+      "id": "90e47a0c2fec",
+      "title": "삼성SDI, ‘소금 배터리’ 수명 한계 넘을 해법 찾았다",
+      "url": "https://biz.heraldcorp.com/article/10954629?ref=naver",
+      "summary": "저온 환경에서도 우수한 성능을 발휘해 최근 에너지저장장치(ESS)와 무정전전원장치(UPS) 등의 차세대 소재로 주목받고 있다. 다만 기존 소듐 이온 배터리는 리튬이온 배터리보다 에너지 밀도가 낮다는 한계가 있었다.",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "RawMaterial",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T08:21:00+09:00",
+      "collected_at": "2026-12-01T08:58:07.067166+09:00"
     },
     {
       "id": "9c05eaa46b05",
