@@ -1,6 +1,46 @@
 {
-  "updated_at": "2026-12-01T20:24:52.280343+09:00",
+  "updated_at": "2026-12-01T20:39:46.467348+09:00",
   "articles": [
+    {
+      "id": "9ef3ce0e186d",
+      "title": "삼성SDI, 독자기술로 소듐 배터리 수명 18배 늘렸다",
+      "url": "http://www.ujeil.com/news/articleView.html?idxno=396218",
+      "summary": "소듐은 소금에서 쉽게 얻을 수 있어 리튬보다 원자재 가격이 훨씬 저렴하고 저온 환경에서도 우수한 성능을 발휘해 최근 에너지저장장치(ESS)와 무정전전원장치(UPS) 등에서 차세대 소재로 주목받고 있다. 다만 기존의...",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "RawMaterial",
+      "celltypes": [
+        "나트륨"
+      ],
+      "companies": [],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-01T20:30:00+09:00",
+      "collected_at": "2026-12-01T20:39:46.199359+09:00"
+    },
+    {
+      "id": "520574751be8",
+      "title": "\"전기로만 141km 달린다\"…KGM, 렉스턴 PHEV 공개",
+      "url": "http://www.srtimes.kr/news/articleView.html?idxno=219199",
+      "summary": "대용량 배터리를 적용해 순수 전기 주행거리를 141km로 늘린 것이 핵심이다. KGM은 1일 렉스턴 PHEV의...",
+      "region": "Global",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-01T20:28:00+09:00",
+      "collected_at": "2026-12-01T20:39:46.196608+09:00"
+    },
     {
       "id": "6c9b51e7d8a8",
       "title": "가스분석 장비, 5년내 국산 대표 브랜드 도전 [기술강국 경기도·(3) 케이...",
