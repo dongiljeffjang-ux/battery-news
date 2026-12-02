@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-03T02:57:39.902343+09:00",
+  "updated_at": "2026-12-03T03:05:07.602051+09:00",
   "articles": [
+    {
+      "id": "c0c3bc2fb358",
+      "title": "EU 순수 전기차, 휘발유차 첫 추월…연간 등록 대수 역전",
+      "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8728841&ref=A",
+      "summary": "순수 전기차는 하이브리드 차량이나 플러그인 하이브리드 차량이 아닌 내연 기관의 엔진 없이 배터리에 충전된 에너지만으로 전기 모터를 구동해 달리는 차량을 의미합니다. 불과 1년 전까지만 하더라도 휘발유차의...",
+      "region": "Global",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-03T03:00:00+09:00",
+      "collected_at": "2026-12-03T03:05:07.150148+09:00"
+    },
     {
       "id": "2311113eecaf",
       "title": "EU서 순수 전기차, 휘발유차 첫 추월…연간 등록 대수 역전",
