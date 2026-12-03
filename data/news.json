@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-03T21:57:48.595320+09:00",
+  "updated_at": "2026-12-03T22:12:03.523073+09:00",
   "articles": [
+    {
+      "id": "77ab2a0e659b",
+      "title": "\"K콘텐츠도 국가전략산업...세제 지원 확대 시급\"",
+      "url": "https://zdnet.co.kr/view/?no=20261203172348",
+      "summary": "반도체, 이차전지, 바이오의약품 등 국가전략기술은 기본공제율 30%를 적용받지만 콘텐츠 제작 산업 공제율은 10%에 그친다. 영화관 스크린X, VFX 등 콘텐츠 기술 공제율은 3%다.",
+      "region": "Global",
+      "application": "SmallIT",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "이차전지",
+      "published": "2026-12-03T22:10:00+09:00",
+      "collected_at": "2026-12-03T22:12:03.213111+09:00"
+    },
+    {
+      "id": "5d0a5ab8e8ed",
+      "title": "현대차, 30년만에 국내 신공장 준공…전기차 생산 체제 전환 속도",
+      "url": "https://www.jasm.co.kr/news/view/327357/?sc=Naver",
+      "summary": "현대차가 30년 만에 국내 신공장을 준공하며 전기차(EV) 등 미래 모빌리티 생산 체제 전환에 속도를 낸다. ...",
+      "region": "Korea",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-03T22:02:00+09:00",
+      "collected_at": "2026-12-03T22:12:03.207349+09:00"
+    },
     {
       "id": "6fe1f2498e95",
       "title": "현대차 울산EV공장 준공, 전동화 거점으로",
@@ -60,6 +96,24 @@
       "keyword": "ESS 에너지저장장치",
       "published": "2026-12-03T21:56:00+09:00",
       "collected_at": "2026-12-03T21:57:48.142594+09:00"
+    },
+    {
+      "id": "b5e354fd989d",
+      "title": "현대차 '울산EV공장' 미래전환 견인",
+      "url": "http://www.ujeil.com/news/articleView.html?idxno=396415",
+      "summary": "장태준 기자 현대자동차가 연간 20만대 규모의 전기차 전용 생산체계를 갖춘 울산EV공장을 완공하고 전동화... 차체와 구동계, 고전압 배터리를 결합하는 공정에는 협동로봇 12대가 투입됐다.",
+      "region": "Korea",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-03T21:56:00+09:00",
+      "collected_at": "2026-12-03T22:12:03.207651+09:00"
     },
     {
       "id": "6904e269e219",
