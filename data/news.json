@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-06T04:00:32.439392+09:00",
+  "updated_at": "2026-12-06T04:09:28.459267+09:00",
   "articles": [
+    {
+      "id": "afd0b673fc11",
+      "title": "르노, 유럽산 부품 70% 규정 연기 요구에 대주주 프랑스 정부와 정면충...",
+      "url": "https://www.g-enews.com/view.php?ud=2026120520410217352bd56fbc3c_1",
+      "summary": "영국 경제 매체 파이낸셜타임스(FT)는 12월 5일(현지시각) 르노가 배터리 제외 자동차 부품 가치의 70%를 EU 또는 파트너국에서 생산하도록 한 산업가속화법(IAA) 초안이 예정대로 적용될 경우 신형 트윙고 등 주력 전기차...",
+      "region": "Europe",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 5,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-06T04:00:00+09:00",
+      "collected_at": "2026-12-06T04:09:27.994195+09:00"
+    },
+    {
+      "id": "89bdba6beee9",
+      "title": "[증시 UP&DOWN] 5240선 밀린 코스피, 증안펀드·저가 매수에 반등 모색",
+      "url": "https://www.pointdaily.co.kr/news/articleView.html?idxno=328786",
+      "summary": "낙폭과대 대형 반도체와 에너지저장장치(ESS), 저PBR 가치주, 그리고 금리 정점 통과 기대감을 반영할 수 있는 고PER 실적주도 관심 대상이다. 나정환 NH투자증권 연구원은 거시경제 이벤트 확인 후 반등 가능성이 큰 관심...",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 2,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-06T04:00:00+09:00",
+      "collected_at": "2026-12-06T04:09:27.998803+09:00"
+    },
     {
       "id": "89a37265819f",
       "title": "현대차, 중국 전략 전기차 '머큐리 콘셉트'로 100초 배터리 교환 승부수",
