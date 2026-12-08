@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-09T07:07:25.787780+09:00",
+  "updated_at": "2026-12-09T07:16:02.589054+09:00",
   "articles": [
+    {
+      "id": "89bca54a1f91",
+      "title": "이러다 한국서도 ‘벤츠 대신 중국차’ 타야 대접?…‘1억’ 지커 9X, 솔...",
+      "url": "https://www.mk.co.kr/article/12229233",
+      "summary": "임현기 지커코리아 대표는 “내년에는 소비자 선택폭을 넓히기 위해 전기차는 물론 플러그인... 배터리 잔량 20%에서 80%까지 충전하는데 9분, 배터리 잔량 10%에서 80%까지 충전하는데 10.3분 걸린다.",
+      "region": "Korea",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-09T07:08:00+09:00",
+      "collected_at": "2026-12-09T07:16:02.207428+09:00"
+    },
+    {
+      "id": "0950000edea7",
+      "title": "산업부, EU 배터리 여권 의무화 앞두고 대응책 모색…EU 책임자 초청",
+      "url": "https://www.sentv.co.kr/article/view/sentv202612090010",
+      "summary": "세계무역기구(WTO) 무역기술장벽(TBT) 위원회에서도 배터리 재활용 원료 함량 산정 관련 위임규정을 특정무역현안으로 제기한 바 있다. 기후에너지환경부도 이번 행사에 참여해 국내 도입을 준비 중인 폐배터리 재생원료...",
+      "region": "Korea",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "배터리 재활용",
+      "published": "2026-12-09T07:08:00+09:00",
+      "collected_at": "2026-12-09T07:16:02.225672+09:00"
+    },
     {
       "id": "b8bc5f7847f7",
       "title": "유럽의회, 한국·일본산 자동차 부품 ‘유럽산’ 인정 예비 합의와 최종...",
