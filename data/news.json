@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-12T12:48:30.186608+09:00",
+  "updated_at": "2026-12-12T13:00:31.425582+09:00",
   "articles": [
+    {
+      "id": "aca92e50ca96",
+      "title": "광명통신안전, AI 통합관제 결합한 산악형 수직 발전 스마트 폴 개발 추...",
+      "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261212001232319",
+      "summary": "◇ ESS 3kWh 내장, DC12V·DC24V·AC220V 전원 공급 설계개발 중인 스마트 폴은 3kWh급 ESS 에너지 저장장치를 내장하고 있으며, 목표 발전출력은 최대 1.25kW급으로 설계하고 있다. 전원 출력은 DC12V, DC24V 및 AC220V를 지원하는 구조로...",
+      "region": "Global",
+      "application": "ESS",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS 에너지저장장치",
+      "published": "2026-12-12T12:52:00+09:00",
+      "collected_at": "2026-12-12T13:00:31.107676+09:00"
+    },
     {
       "id": "6ef49a9be898",
       "title": "미국 상무부, 수입배터리 등 국가안보 조사 착수…\"공급 무기화 가능성...",
