@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-16T01:20:57.852150+09:00",
+  "updated_at": "2026-12-16T01:36:47.234666+09:00",
   "articles": [
+    {
+      "id": "2625fadf18c0",
+      "title": "[뉴스이슈&비즈] 외국인 '팔자'에 한때 5,000선 붕괴… 삼전닉스 등 대형...",
+      "url": "http://www.issuenbiz.com/news/articleView.html?idxno=82680",
+      "summary": "◇ 한국앤컴퍼니, 미국 전기트럭에 첫 12V 배터리 공급 한국앤컴퍼니가 미국 전기차 제조사 슬레이트 오토의 첫 12V 보조배터리 공급사로 선정됐다고 15일 밝혔다. 공급 제품은 슬레이트 오토의 전기 픽업트럭...",
+      "region": "Korea",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 1,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차 배터리",
+      "published": "2026-12-16T01:30:00+09:00",
+      "collected_at": "2026-12-16T01:36:46.919145+09:00"
+    },
     {
       "id": "f355e7890994",
       "title": "광양시, 제2차 투자유치위원회 개최…미래 첨단산업 유치 총력",
