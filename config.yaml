@@ -151,6 +151,7 @@ email:
 output:
   json_db: "data/news.json"      # 메인 DB (웹이 읽음)
   md_archive: "data/news.md"     # 사람이 보는 백업 아카이브
+  group_index: "data/groups.json" # 분류별 기사 id 색인(본문은 news.json 에만 있다)
 
 # ── 권역 분류 사전 ──
 # 제목+요약에 아래 단어가 가장 많이 매칭된 권역으로 분류.

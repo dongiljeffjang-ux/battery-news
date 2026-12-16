@@ -6,6 +6,8 @@ import os
 import json
 import datetime as dt
 
+import core
+
 KST = dt.timezone(dt.timedelta(hours=9))
 
 
@@ -16,14 +18,50 @@ def load_db(json_path):
         return json.load(f)
 
 
+def _dedup_key(item):
+    nt = core.normalize_title(item["title"])
+    sig, comp = core.event_signature(item["title"])
+    return nt, sig, comp
+
+
 def merge(db, new_items):
-    """기존 id 와 겹치지 않는 것만 추가. (오늘 신규분 리스트도 반환)"""
-    existing = {a["id"] for a in db["articles"]}
-    fresh = [it for it in new_items if it["id"] not in existing]
+    """저장된 기사와 같은 사건(URL 동일 · 제목 유사 · 같은 회사+핵심어)은 버린다.
+    배치 안에서도 먼저 온 기사가 대표가 되고 네이버를 우선한다. 추가된 기사 목록을 반환한다."""
+    ids = {a["id"] for a in db["articles"]}
+    pool = [(a, *_dedup_key(a)) for a in db["articles"]]
+    fresh = []
+    for it in sorted(new_items, key=lambda x: core._source_rank(x["source"])):
+        if it["id"] in ids:
+            continue
+        nt, sig, comp = _dedup_key(it)
+        if any(core.is_same_event(it["title"], nt, sig, comp,
+                                  p["title"], pn, ps, pc)
+               for p, pn, ps, pc in pool):
+            continue
+        ids.add(it["id"])
+        pool.append((it, nt, sig, comp))
+        fresh.append(it)
     db["articles"].extend(fresh)
     db["articles"].sort(key=lambda a: a.get("published") or "", reverse=True)
     db["updated_at"] = dt.datetime.now(KST).isoformat()
     return fresh
+
+
+def group_index(db):
+    """분류별 기사 id 목록. news.json 에서 파생하는 색인이며 기사 본문은 복사하지 않는다."""
+    keys = ("application", "material", "region")
+    index = {k: {} for k in keys}
+    for a in db["articles"]:
+        for k in keys:
+            index[k].setdefault(a.get(k) or "Etc", []).append(a["id"])
+    return index
+
+
+def save_group_index(path, db):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"updated_at": db["updated_at"], "groups": group_index(db)},
+                  f, ensure_ascii=False, indent=2)
 
 
 def save_db(json_path, db):
