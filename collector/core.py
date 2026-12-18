@@ -297,16 +297,33 @@ def within_age(pub, max_age_days):
     return pub >= dt.datetime.now(KST) - dt.timedelta(days=max_age_days)
 
 
+def company_terms(comp_dict: dict) -> tuple[list, list]:
+    """companies 사전에서 검색어를 만든다 — 회사 이름을 두 곳에 적지 않는다.
+    네이버: 회사마다 첫 변형(한국어 표준명). 구글: 첫 ASCII 변형(영문명)이 없는 회사는 뺀다.
+    반환값은 (네이버 검색어, 구글 검색어). 단계는 가리지 않는다."""
+    ko, en = [], []
+    for companies in (comp_dict or {}).values():
+        for variants in (companies or {}).values():
+            if not variants:
+                continue
+            ko.append(variants[0])
+            ascii_names = [v for v in variants if v.isascii()]
+            if ascii_names:
+                en.append(ascii_names[0])
+    return list(dict.fromkeys(ko)), list(dict.fromkeys(en))
+
+
 def collect(cfg):
     """설정대로 수집 → 정규화된 신규 후보 리스트 반환 (중복 미적용)."""
     raw = []
-    # 네이버: 한국어 키워드
+    co_ko, co_en = company_terms(cfg.get("companies", {}))
+    # 네이버: 한국어 키워드 + 회사명
     if cfg["sources"]["naver"].get("enabled"):
-        for kw in cfg.get("keywords", []):
+        for kw in list(cfg.get("keywords", [])) + co_ko:
             raw += fetch_naver(kw, cfg["sources"]["naver"])
-    # 구글: 영어 키워드 (없으면 기본 keywords 사용)
+    # 구글: 영어 키워드 (없으면 기본 keywords 사용) + 영문 회사명
     if cfg["sources"]["google"].get("enabled"):
-        en_kws = cfg.get("keywords_en") or cfg.get("keywords", [])
+        en_kws = list(cfg.get("keywords_en") or cfg.get("keywords", [])) + co_en
         for kw in en_kws:
             raw += fetch_google(kw, cfg["sources"]["google"])
 
@@ -355,7 +372,9 @@ def collect(cfg):
         it["_title"] = it["title"]
         kept.append(it)
 
-    # 3단계: 최종 항목 구성
+    # 3단계(주제 선별)는 DB 병합 뒤 run.py 가 새 기사에만 한다 — 여기서는 하지 않는다.
+
+    # 4단계: 최종 항목 구성
     out = []
     for it in kept:
         text = f"{it['title']} {it['desc']}"
@@ -377,6 +396,7 @@ def collect(cfg):
             "lang": it.get("lang", "ko"),
             "keyword": it["keyword"],
             "published": it["pub"].isoformat() if it["pub"] else None,
+            "screened": "unknown",   # run.py 가 병합 뒤 새 기사에만 판정한다
             "collected_at": dt.datetime.now(KST).isoformat(),
         })
     return out

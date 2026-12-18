@@ -21,6 +21,7 @@ RANKED_PATH = ROOT / "data" / "ranked.json"
 PROMPT_PATH = ROOT / ".futurem-prompts" / "news" / "score.yaml"
 KST = dt.timezone(dt.timedelta(hours=9))
 BATCH = 8   # 한 호출당 기사 수 — 출력(점수+이유)이 상한 안에 들도록 작게 둔다
+SAVE_EVERY = 40   # 이 건수마다 ranked.json 을 저장한다 — 중간에 실패해도 앞 점수를 잃지 않는다
 SUMMARY_CHARS = 300
 
 
@@ -68,12 +69,25 @@ def rank(articles: list, prefs: dict) -> dict:
     return out
 
 
+def load_ranked() -> dict:
+    return json.loads(RANKED_PATH.read_text(encoding="utf-8")) if RANKED_PATH.exists() else {}
+
+
+def update_ranked(articles: list, prefs: dict) -> int:
+    """점수가 아직 없는 기사만 채점해 ranked.json 에 더한다. 기존 점수는 그대로 둔다.
+    SAVE_EVERY 건마다 저장하므로 중간에 실패해도 앞의 점수는 남는다. 반환값은 누적 건수."""
+    ranked = load_ranked()
+    todo = [a for a in articles if a["id"] not in ranked]
+    for i in range(0, len(todo), SAVE_EVERY):
+        ranked.update(rank(todo[i:i + SAVE_EVERY], prefs))
+        RANKED_PATH.write_text(json.dumps(ranked, ensure_ascii=False, indent=2), encoding="utf-8")
+    return len(ranked)
+
+
 def main():
     articles = json.loads(NEWS_PATH.read_text(encoding="utf-8"))["articles"]
-    prefs = prefmod.load_prefs()
-    scored = rank(articles, prefs)
-    RANKED_PATH.write_text(json.dumps(scored, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"채점 {len(scored)}건 → {RANKED_PATH.name}")
+    total = update_ranked(articles, prefmod.load_prefs())
+    print(f"채점 누적 {total}건 → {RANKED_PATH.name}")
 
 
 if __name__ == "__main__":
