@@ -1,6 +1,25 @@
 {
-  "updated_at": "2026-12-21T00:54:16.414562+09:00",
+  "updated_at": "2026-12-21T01:00:42.321625+09:00",
   "articles": [
+    {
+      "id": "85f4365076c1",
+      "title": "글로벌 빅테크도 주목한다…경기도 반도체 지원기업 '수출 날개'",
+      "url": "https://www.apnews.kr/news/articleView.html?idxno=3054419",
+      "summary": "독자적인 분말 원자층증착 기술을 보유한 알페스는 이차전지와 반도체, 디스플레이 등 첨단산업에 필요한 고기능성 소재를 개발하는 기업이다. 경기도의 지원을 받아 반도체 패키징 등에 적용할 수 있는 고성능 방열...",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "이차전지",
+      "published": "2026-12-21T00:56:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-21T01:00:38.326906+09:00"
+    },
     {
       "id": "3f1d6f914a23",
       "title": "코스피 대형주 약세 속 중소형주 '선방'",
