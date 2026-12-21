@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배터리 시장 뉴스</title>
+<style>
+  :root{--ink:#152319;--muted:#6b7a70;--line:#dfe6e1;--accent:#2f7d5b;--bg:#f5f7f6;--panel:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#152319;color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:18px}
+  header .meta{font-size:12px;opacity:.75;margin-top:4px}
+  main{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:16px;max-width:1280px;margin:0 auto}
+  aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;align-self:start}
+  aside label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px}
+  aside label:first-child{margin-top:0}
+  select,input[type=search],input[type=date]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .dates{display:none;gap:6px;margin-top:6px}
+  .dates.on{display:grid;grid-template-columns:1fr 1fr}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .tabs button,.bar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .bar button:disabled{opacity:.45;cursor:default}
+  .count{font-size:12px;color:var(--muted)}
+  .art{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+  .art .rank{font-weight:700;color:var(--accent);min-width:22px}
+  .art a{color:var(--ink);font-weight:600;text-decoration:none}
+  .art a:hover{text-decoration:underline}
+  .art .sm{color:#3a4a40;margin:6px 0}
+  .art .info{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .badge{background:#eef4f0;border-radius:6px;padding:2px 6px}
+  .ai{background:var(--accent);color:#fff;border-radius:6px;padding:2px 6px;font-weight:600}
+  .ai.none{background:#e3e8e5;color:var(--muted)}
+  .empty{color:var(--muted);padding:24px;text-align:center}
+  .pref{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .pref button{font:12px/1 inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer}
+  .pref button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .pstate{font-size:12px;color:var(--muted);margin-left:4px}
+  @media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>배터리 시장 뉴스</h1>
+  <div class="meta" id="meta">불러오는 중…</div>
+</header>
+<main>
+  <aside>
+    <label>기간</label>
+    <select id="period">
+      <option value="day">일간 (기준일 하루)</option>
+      <option value="week">주간 (최근 7일)</option>
+      <option value="month">최근 30일</option>
+      <option value="custom">직접 지정</option>
+    </select>
+    <div class="dates" id="dates">
+      <input type="date" id="from" aria-label="시작일">
+      <input type="date" id="to" aria-label="종료일">
+    </div>
+    <label>분류 (밸류체인 단계)</label>
+    <select id="stage"></select>
+    <label>국가</label>
+    <select id="country"></select>
+    <label>기업</label>
+    <select id="company"></select>
+    <label>응용처</label>
+    <select id="app"></select>
+    <label>소재</label>
+    <select id="mat"></select>
+    <label>검색</label>
+    <input type="search" id="q" placeholder="제목·요약 검색">
+  </aside>
+  <section>
+    <div class="bar tabs">
+      <button data-view="top" class="on">Top 10</button>
+      <button data-view="all">전체 목록</button>
+      <span class="count" id="count"></span>
+      <button id="refreshBtn">지금 갱신</button>
+      <span class="pstate" id="refreshState"></span>
+      <button id="sumBtn" class="primary" disabled>선택 기사 요약 보기 (0)</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<script>
+const NEWS_URL = "../data/news.json";
+const RANKED_URL = "../data/ranked.json";
+const COMPANIES_URL = "../data/companies.json";
+const PREFS_URL = "../data/prefs.json";
+
+const STAGES = [["Mineral","원료"],["Material","소재·경쟁사"],["Cell","셀사"],["Automaker","완성차"],["Recycle","재활용"]];
+const COUNTRIES = [["Korea","한국"],["China","중국"],["Japan","일본"],["NorthAmerica","북미"],["Europe","유럽"],["Global","글로벌"]];
+const APP_KO = {EV:"전기차",ESS:"ESS",SmallIT:"소형·IT",Micromobility:"e-모빌리티",Etc:"기타"};
+const MAT_KO = {Cathode:"양극재",Anode:"음극재",ElyteSep:"전해질·분리막",CellPack:"셀·팩",RawMaterial:"원자재",Etc:"기타"};
+const STAGE_KO = Object.fromEntries(STAGES);
+const COUNTRY_KO = Object.fromEntries(COUNTRIES);
+
+let ALL = [], RANKED = {}, COMPANIES = [], COUNTRY_OF = {}, PREFS = {};
+let view = "top", period = "day", selected = new Set();
+let fStage = "all", fCountry = "all", fComp = "all", fApp = "all", fMat = "all", query = "";
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dayOf = a => (a.published || "").slice(0, 10);
+const scoreOf = a => Number(a.score) || 0;
+const aiOf = a => (RANKED[a.id] ? RANKED[a.id].score : null);
+const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const byRank = (x, y) => (aiOf(y) ?? 0) - (aiOf(x) ?? 0) || scoreOf(y) - scoreOf(x) || String(y.published).localeCompare(String(x.published));
+
+function refDate() {
+  return ALL.reduce((m, a) => (dayOf(a) > m ? dayOf(a) : m), "");
+}
+
+// 기간: 일간·주간·30일은 기준일에서 거꾸로 센다. 직접 지정은 날짜 입력값.
+function periodRange() {
+  const ref = refDate();
+  if (period === "day") return [ref, ref];
+  if (period === "week") return [addDays(ref, -6), ref];
+  if (period === "month") return [addDays(ref, -29), ref];
+  const f = document.getElementById("from").value || ref;
+  const t = document.getElementById("to").value || ref;
+  return f <= t ? [f, t] : [t, f];
+}
+
+// 기업 필터: 단계·국가·기업을 같은 기업 한 곳에서 동시에 만족해야 통과한다.
+function companyOk(c) {
+  return (fStage === "all" || c.stage === fStage)
+    && (fCountry === "all" || COUNTRY_OF[c.name] === fCountry)
+    && (fComp === "all" || c.name === fComp);
+}
+function passes(a, [from, to]) {
+  const d = dayOf(a);
+  if (!d || d < from || d > to) return false;
+  // 무관 판정 기사는 기본 목록에서만 숨긴다 — 검색어가 있으면 다시 보인다(삭제는 아니다).
+  if (a.screened === "irrelevant" && !query) return false;
+  const companyFilter = fStage !== "all" || fCountry !== "all" || fComp !== "all";
+  if (companyFilter && !(a.companies || []).some(companyOk)) return false;
+  if (fApp !== "all" && a.application !== fApp) return false;
+  if (fMat !== "all" && a.material !== fMat) return false;
+  if (query) {
+    const hay = ((a.title || "") + " " + (a.summary || "")).toLowerCase();
+    if (!hay.includes(query.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function fillSelect(id, items, value) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = items.map(([v, label]) => `<option value="${esc(v)}">${esc(label)}</option>`).join("");
+  sel.value = items.some(([v]) => v === value) ? value : "all";
+}
+
+function buildFilters() {
+  fillSelect("stage", [["all", "전체"], ...STAGES], fStage);
+  const compsInScope = COMPANIES.filter(c =>
+    (fStage === "all" || c.stage === fStage) && (fCountry === "all" || c.country === fCountry));
+  if (fComp !== "all" && !compsInScope.some(c => c.name === fComp)) fComp = "all";
+  fillSelect("country", [["all", "전체"], ...COUNTRIES], fCountry);
+  fillSelect("company", [["all", "전체"], ...compsInScope.map(c => [c.name, c.name])], fComp);
+  fillSelect("app", [["all", "전체"], ...Object.entries(APP_KO)], fApp);
+  fillSelect("mat", [["all", "전체"], ...Object.entries(MAT_KO)], fMat);
+}
+
+function card(a, rank) {
+  const ai = aiOf(a);
+  const aiBadge = ai == null
+    ? `<span class="ai none">AI 미채점</span>`
+    : `<span class="ai">AI ${ai}</span>`;
+  const comps = (a.companies || []).map(c => `<span class="badge">${esc(c.name)}</span>`).join("");
+  const app = APP_KO[a.application] ? `<span class="badge">${esc(APP_KO[a.application])}</span>` : "";
+  const mat = MAT_KO[a.material] ? `<span class="badge">${esc(MAT_KO[a.material])}</span>` : "";
+  const checked = selected.has(a.id) ? "checked" : "";
+  const d = PREFS[a.id];
+  const state = !d ? "" : d.decision === "skip" ? "거름" : d.strength >= 2 ? "특별히 좋음" : "좋음";
+  const id = esc(a.id);
+  return `<div class="art">
+    <div class="rank">${rank ? rank + "." : ""}<br><input type="checkbox" data-id="${id}" ${checked} aria-label="선택"></div>
+    <div>
+      <div><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></div>
+      <div class="sm">${esc(a.summary)}</div>
+      <div class="info"><span>${esc((a.published || "").slice(0, 16).replace("T", " "))}</span><span>${esc(a.source)}</span>${aiBadge}${app}${mat}${comps}</div>
+      <div class="pref">
+        <button data-pref="2" data-id="${id}" class="${d?.strength >= 2 ? "on" : ""}">P 특별히 좋음</button>
+        <button data-pref="1" data-id="${id}" class="${d?.decision === "pick" && d.strength === 1 ? "on" : ""}">p 좋음</button>
+        <button data-pref="skip" data-id="${id}" class="${d?.decision === "skip" ? "on" : ""}">s 거름</button>
+        ${state ? `<span class="pstate">현재: ${state}</span>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function render() {
+  buildFilters();
+  document.querySelectorAll(".tabs [data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  document.getElementById("dates").classList.toggle("on", period === "custom");
+  const range = periodRange();
+  let rows = ALL.filter(a => passes(a, range)).sort(byRank);
+  const total = rows.length;
+  if (view === "top") rows = rows.slice(0, 10);
+  else rows = rows.slice(0, 300);
+  document.getElementById("count").textContent =
+    `${range[0]} ~ ${range[1]} · 해당 ${total}건` + (view === "top" ? " 중 상위 10" : rows.length < total ? " 중 300건 표시" : "");
+  const list = document.getElementById("list");
+  if (!rows.length) { list.innerHTML = `<div class="empty">조건에 맞는 기사가 없습니다.</div>`; updateSelBtn(); return; }
+  list.innerHTML = rows.map((a, i) => card(a, view === "top" ? i + 1 : 0)).join("");
+  list.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
+    cb.checked ? selected.add(cb.dataset.id) : selected.delete(cb.dataset.id);
+    updateSelBtn();
+  });
+  list.querySelectorAll("button[data-pref]").forEach(b => b.onclick = () => savePref(b.dataset.id, b.dataset.pref));
+  updateSelBtn();
+}
+
+// 선호 저장: 같은 버튼을 다시 누르면 지운다. 저장은 site/serve.py 가 data/prefs.json 에 쓴다.
+async function savePref(id, kind) {
+  const cur = PREFS[id];
+  const same = kind === "skip" ? cur?.decision === "skip"
+    : cur?.decision === "pick" && cur.strength === Number(kind);
+  const body = same ? { id, decision: "clear" }
+    : kind === "skip" ? { id, decision: "skip" }
+    : { id, decision: "pick", strength: Number(kind) };
+  try {
+    const r = await fetch("/api/prefs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) {
+    alert("선호를 저장하지 못했습니다. site/serve.py 로 연 페이지인지 확인하세요 (정적 서버로 열면 저장이 안 됩니다).");
+    return;
+  }
+  if (same) delete PREFS[id];
+  else PREFS[id] = { decision: body.decision, strength: body.strength || 0 };
+  render();
+}
+
+function updateSelBtn() {
+  const btn = document.getElementById("sumBtn");
+  btn.textContent = `선택 기사 요약 보기 (${selected.size})`;
+  btn.disabled = selected.size === 0;
+}
+
+// 선택 기사 요약: 서버(/api/digest)가 기사 본문을 읽고 슬라이드 문체로 만든 결과를 새 창에 덱 형식으로 띄운다.
+const DIGEST_CSS = `
+  body{margin:0;background:#fff;color:#152319;font:14px/1.6 -apple-system,"Malgun Gothic",sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:28px}
+  h1{font-size:20px;margin:0 0 18px}
+  h2{font-size:15px;color:#2f7d5b;border-bottom:2px solid #2f7d5b;padding-bottom:4px;margin:26px 0 10px}
+  .slide{border-left:4px solid #2f7d5b;padding:6px 0 6px 14px;margin-bottom:16px}
+  .slide h3{font-size:15px;margin:0 0 6px}
+  .slide ul{margin:0;padding-left:18px}
+  .note{color:#8a6d00;font-size:12px;margin:4px 0 0}
+  .src{color:#6b7a70;font-size:12px;margin:6px 0 0;word-break:break-all}`;
+
+function renderDigest(items) {
+  const out = [];
+  for (const sec of ["Cell/소재/산업 동향", "OEM/ESS 동향"]) {
+    const rows = items.filter(it => it.section === sec);
+    if (!rows.length) continue;
+    out.push(`<h2>[${esc(sec)}]</h2>`);
+    for (const it of rows) {
+      out.push(`<div class="slide">
+        <h3>■ ${esc(it.head)}</h3>
+        <ul>${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+        ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+        <p class="src">* 출처: <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.url)}</a> (${esc(it.date)})</p>
+      </div>`);
+    }
+  }
+  return out.join("");
+}
+
+async function openSummary() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("팝업이 막혀 있습니다. 주소창 오른쪽 팝업 차단을 해제하세요."); return; }
+  w.document.title = "선택 기사 요약";
+  w.document.head.innerHTML = `<meta charset="utf-8"><style>${DIGEST_CSS}</style>`;
+  w.document.body.innerHTML = `<div class="wrap"><p>요약을 만드는 중… 기사 본문을 읽느라 1~2분 걸릴 수 있습니다.</p></div>`;
+  try {
+    const r = await fetch("/api/digest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: [...selected] }),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || d.error || `HTTP ${r.status}`);
+    w.document.body.innerHTML = `<div class="wrap"><h1>배터리 시장 뉴스 요약 (${d.items.length}건)</h1>${renderDigest(d.items)}</div>`;
+  } catch (e) {
+    w.document.body.innerHTML = `<div class="wrap"><p>요약에 실패했습니다: ${esc(String(e.message || e))}</p><p>site/serve.py 로 연 페이지인지 확인하세요.</p></div>`;
+  }
+}
+
+// 이벤트
+document.querySelectorAll(".tabs [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+document.getElementById("period").onchange = e => { period = e.target.value; render(); };
+document.getElementById("from").onchange = render;
+document.getElementById("to").onchange = render;
+document.getElementById("stage").onchange = e => { fStage = e.target.value; fComp = "all"; render(); };
+document.getElementById("country").onchange = e => { fCountry = e.target.value; fComp = "all"; render(); };
+document.getElementById("company").onchange = e => { fComp = e.target.value; render(); };
+document.getElementById("app").onchange = e => { fApp = e.target.value; render(); };
+document.getElementById("mat").onchange = e => { fMat = e.target.value; render(); };
+document.getElementById("q").oninput = e => { query = e.target.value.trim(); render(); };
+document.getElementById("sumBtn").onclick = openSummary;
+
+// 갱신: 서버가 collector/run.py 를 메일 없이 돌린다. 끝난 상태를 보고 나서 페이지를 다시 읽는다.
+const refreshBtn = document.getElementById("refreshBtn");
+const refreshState = document.getElementById("refreshState");
+const pollRefresh = () => fetch("/api/refresh/status", { cache: "no-store" }).then(r => r.json()).then(s => {
+  if (s.state === "running") return setTimeout(pollRefresh, 3000);
+  if (s.state === "done") return location.reload();
+  refreshBtn.disabled = false;
+  refreshState.textContent = "갱신 실패";
+  console.error(s.tail);
+}).catch(() => setTimeout(pollRefresh, 3000));
+refreshBtn.onclick = () => {
+  refreshBtn.disabled = true;
+  refreshState.textContent = "수집 중…";
+  fetch("/api/refresh", { method: "POST" }).then(() => pollRefresh())
+    .catch(() => { refreshBtn.disabled = false; refreshState.textContent = "서버에 연결하지 못했습니다"; });
+};
+
+const getJson = (url, fallback) => fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch(() => fallback);
+
+Promise.all([getJson(NEWS_URL, null), getJson(RANKED_URL, {}), getJson(COMPANIES_URL, {companies: []}), getJson(PREFS_URL, {decisions: {}})])
+  .then(([news, ranked, comps, prefs]) => {
+    if (!news) throw new Error("news");
+    ALL = (news.articles || []).filter(a => a.url && a.title);
+    RANKED = ranked || {};
+    PREFS = Object.fromEntries(Object.entries((prefs && prefs.decisions) || {})
+      .map(([id, d]) => [id, { decision: d.decision, strength: d.strength || 0 }]));
+    COMPANIES = comps.companies || [];
+    COUNTRY_OF = Object.fromEntries(COMPANIES.map(c => [c.name, c.country]));
+    const ref = refDate();
+    document.getElementById("from").value = addDays(ref, -6);
+    document.getElementById("to").value = ref;
+    const scored = ALL.filter(a => RANKED[a.id]).length;
+    document.getElementById("meta").textContent =
+      `총 ${ALL.length}건 · 기준일 ${ref} · AI 채점 ${scored}건 · 갱신 ${(news.updated_at || "").slice(0, 16).replace("T", " ")}`;
+    render();
+  })
+  .catch(() => {
+    document.getElementById("list").innerHTML =
+      `<div class="empty">데이터를 불러오지 못했습니다. 파일을 직접 열지 말고 저장소 루트에서 <code>python -m http.server 8000</code> 을 띄운 뒤 http://localhost:8000/site/ 로 여세요.</div>`;
+  });
+</script>
+</body>
+</html>

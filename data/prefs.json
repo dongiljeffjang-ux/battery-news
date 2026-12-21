@@ -79,6 +79,294 @@
       "summary": "이어 \"엘엔에프는 테슬라향 습식 양극전극에 탑재될 양극재를 공급할 가능성이 높다\"고 덧붙였다. 테슬라는 앞서 지난 2020년 배터리 데이를 통해 양, 음극 모두 건식전극을 적용해 궁극적으로 생산원가를 절반으로...",
       "url": "https://theviewers.co.kr/View.aspx?No=4360400",
       "decided_at": "2026-12-16T16:22:35.813066+09:00"
+    },
+    "820175cf2fc1": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "포스코그룹, 김성태 상무 '아르헨티나→지주 재무' 해외지원 힘 싣기",
+      "summary": "퓨처엠은 지난해 캐나다 양극재 합작공장과 국내 생산시설 투자 등을 위해 유상증자로 약 1조1070억원을 조달했다. 최대주주인 홀딩스는 이 가운데 약 5289억원을 출자했다.",
+      "url": "https://www.fetv.co.kr/news/articleView.html?idxno=315395",
+      "decided_at": "2026-12-16T17:31:13.593437+09:00"
+    },
+    "f1fa92cad502": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "LG화학, 석유화학 넘어 AI 시대 핵심 소재 기업으로",
+      "summary": "기존 고성능 양극재에 더해 고전압 미드니켈, 리튬·인산·철(LFP), 리튬·망간 리치(LMR) 등 다양한 배터리 소재를 확보해 고객사의 요구에 대응하고 있다. 미국 테네시 양극재 공장의 본격적인 양산도 내년 1분기로 예정돼...",
+      "url": "https://www.asiatime.co.kr/article/20261216500034",
+      "decided_at": "2026-12-16T17:31:18.295428+09:00"
+    },
+    "aeee8ccd5084": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "[사설] 보호주의 견제·美中 휴전…공급망 점검 서둘길",
+      "summary": "미 상무부는 수입 배터리에 대한 국가안보 차원의 조사에 착수하기도 했다. 작금의 상황으로 미뤄볼 때...",
+      "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261215010006139",
+      "decided_at": "2026-12-16T17:32:21.127162+09:00"
+    },
+    "64996937fd07": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "가격 경쟁력 앞세운 LFP 확산… LG엔솔·아모그린텍 기회와 변수",
+      "summary": "중저가 전기차 시장 확대와 글로벌 에너지저장장치(ESS) 수요 증가가 맞물리면서 국내 배터리 및 소재·부품 기업들에 매수세가 유입되는 모습이다. 한국거래소에 따르면 이날 LFP 배터리 테마 업종은 전반적인...",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514713",
+      "decided_at": "2026-12-16T17:43:20.678675+09:00"
+    },
+    "4eca4f8e4c50": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[GAM]AI 데이터센터가 키우는 中 ESS 시장② 2027년 '슈퍼사이클' 기대",
+      "summary": "기술 측면에서는 리튬이온 배터리의 경쟁력을 강화하는 한편, 나트륨이온 배터리와 압축공기·바나듐 흐름전지 등 다양한 에너지저장 기술의 개발과 상용화도 지원할 방침이다. 앞서 중국 정부는 2025년 '신형...",
+      "url": "https://www.newspim.com/news/view/20261215001039",
+      "decided_at": "2026-12-16T17:43:49.522714+09:00"
+    },
+    "69d5ae7dcc78": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "AI 전력망 뚫은 LS, 20조 수주 업고 '배당·신사업' 날개 단다",
+      "summary": "원광물과 폐배터리 재활용 원료를 함께 투입하는 공법을 적용한 이 설비는 내년 1분기 중 본격 가동에 들어갈 예정이다. 중장기 신사업으로는 전기차와 로봇, 방위산업 분야 구동모터의 핵심 소재인 희토류 영구자석...",
+      "url": "https://www.newsfreezone.co.kr/news/articleView.html?idxno=724670",
+      "decided_at": "2026-12-16T18:09:06.681365+09:00"
+    },
+    "0f53d8f7072e": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "ESS 성장 엔진 달린 AI 데이터센터…지에프아이·비츠로셀 기회와 변수",
+      "summary": "인공지능(AI) 데이터센터의 전력 수요 증가와 재생에너지 연계 확대에 따른 전력저장장치(ESS) 시장 성장 기대가 이어지면서 16일 ESS 관련주가 상승 흐름을 보이고 있다. 16일 한국거래소에 따르면 이날 개장 직후 ESS...",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514708",
+      "decided_at": "2026-12-16T18:09:50.027995+09:00"
+    },
+    "bbc7cd45fa49": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "폭스콘, 폴란드에 유럽 전기차 생산거점 구축",
+      "summary": "배터리 부문을 비롯한 전기차 연관 산업에 대한 투자도 병행할 방침이다. 로이터에 따르면 폴란드 국유자산부 장관은 지난 5월 폭스콘과의 협력 계획을 공개하면서 폴란드를 차량 생산뿐 아니라 유럽 전역에 대한 유통...",
+      "url": "https://www.g-enews.com/view.php?ud=2026121708094672399a1f309431_1",
+      "decided_at": "2026-12-17T13:25:19.717675+09:00"
+    },
+    "3903529d92e7": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[SK그룹 인사&조직] ⑤SK온, '가동률 하락' 탈출법 '영업·PM'서 찾는다",
+      "summary": "SK온은 미국 네오볼타 파워와 2027년부터 5년간 9GWh 규모의 ESS용 LFP 배터리를 공급하는 계약을 체결했다. 해당 물량은 조지아공장에서 생산한 배터리로 공급할 예정이다.",
+      "url": "https://www.fetv.co.kr/news/articleView.html?idxno=315139",
+      "decided_at": "2026-12-17T13:35:10.175144+09:00"
+    },
+    "40842dc5be46": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "'배터리 교환소' 늘리는 中…니오·CATL 주도권 경쟁",
+      "summary": "중국내 전기차 배터리 교환소가 빠르게 확산하고 있다. 배터리 교환 방식을 개척한 전기차 업체 니오가 시장을 이끌고 있는 가운데, 세계 최대 배터리 업체 CATL가 맹추격에 나서면서 중국 배터리 교환 시장의 경쟁이...",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=04595286645678848&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+      "decided_at": "2026-12-17T13:35:14.384294+09:00"
+    },
+    "9ccc5f4258bf": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "종근당 공매도 비중 50.17%…카카오페이 43.33%",
+      "summary": "◇한미반도체 공매도 비중 20.38%…주가 5.16% 상승 반도체 및 이차전지 관련 일부 대형주도 공매도 비중 상위 50위에 진입했다. 15위 LG에너지솔루션의 공매도 비중은 21.84%다.",
+      "url": "http://www.kjdaily.com/article.php?aid=1797465681695689276",
+      "decided_at": "2026-12-17T13:35:56.230827+09:00"
+    },
+    "e017ab42c8f4": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "[2027 해외 유망주] 증권가 A주·H주 포트폴리오 선공개① 6대 분야 투자...",
+      "summary": "배터리 분야에서는 CATL을 최선호 매수 종목으로 유지하며 글로벌 전기차 및 에너지저장장치(ESS) 시장의 성장 기회에도 주목했다. 모건스탠리와 인베스코 역시 기술 자립과 첨단 제조업의 성장 가능성을...",
+      "url": "https://www.newspim.com/news/view/20261216000971",
+      "decided_at": "2026-12-17T13:35:58.026074+09:00"
+    },
+    "3fbfedf197f7": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "[2026 전자·전기 10대 뉴스] HBM4 쟁탈전→100조 클럽까지…격변의 AI 영...",
+      "summary": "LG에너지솔루션과 삼성SDI 등 국내 배터리 기업들은 북미 현지 전기차 배터리 생산라인 일부를 에너지저장장치(ESS)용 리튬인산철(LFP) 라인으로 전환하며 빅테크 데이터센터향 대규모 공급 계약을 잇따라 따냈다. ...",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=307194",
+      "decided_at": "2026-12-17T13:35:59.469712+09:00"
+    },
+    "a589d77ec5c8": {
+      "decision": "pick",
+      "strength": 1,
+      "title": "‘유럽산 우대’서 빠진 K배터리… 현지화 호재·공급망 숙제",
+      "summary": "LG에너지솔루션은 폴란드 공장에서 차세대 원통형 배터리 생산을 추진 중이며, 삼성SDI는 헝가리 공장을 증설해 각형 배터리와 함께 보급형 리튬인산철(LFP) 배터리 병행 생산에 나선다.",
+      "url": "https://www.kmib.co.kr/article/20261216502463",
+      "decided_at": "2026-12-17T13:36:03.070575+09:00"
+    },
+    "153cf144bc23": {
+      "decision": "pick",
+      "strength": 1,
+      "title": "[단독] 에코프로비엠 데브레첸 허가변경에 5명 불복…\"4월 반려된 걸 11...",
+      "summary": "기존 니켈·코발트·알루미늄(NCA) 양극재에 더해 니켈·코발트·망간(NCM) 양극재를 생산할 수 있도록 한 통합환경사용허가 변경 결정에 현지 주민 5명이 공식 불복 절차를 밟았기 때문이다. 16일(현지시간) 헝가리...",
+      "url": "https://www.the-today.com/news/articleView.html?idxno=95250",
+      "decided_at": "2026-12-17T13:36:10.428008+09:00"
+    },
+    "48ba8f6ea6c5": {
+      "decision": "pick",
+      "strength": 1,
+      "title": "에코프로, 미래 먹거리 5대 기술 선정…내년 사업화 본격 추진",
+      "summary": "기존 전기차에서 휴머노이드 로봇과 UAM(도심항공교통) 등으로 넓힌다. AI(인공지능) 데이터센터 투자 확대로 수요가 증가하는 ESS(에너지저장장치) 시장에는 LFP(리튬인산철) 양극재와 소듐이온 배터리용 양극재로...",
+      "url": "https://www.mt.co.kr/industry/2026/12/17/2026121709113717397",
+      "decided_at": "2026-12-17T13:36:14.912887+09:00"
+    },
+    "029c911ba4ec": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[2027 EV]③ BMW, i3 주행거리 702㎞…신차 3종 투입",
+      "summary": "2025년에는 삼성SDI, 미국 솔리드파워와 전고체 배터리의 차량 탑재를 위한 공동 기술 검증 프로젝트에도 착수했다. BMW코리아는 \"앞으로도 전동화 라인업과 충전 인프라, 서비스 역량을 고르게 확대해 더 많은...",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=681084",
+      "decided_at": "2026-12-17T16:43:17.610408+09:00"
+    },
+    "8a72f639705f": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "텍사스에 삼성전자 조지아에 현대차⋯제조업이 이끄는 해외건설 [공장 ...",
+      "summary": "협회의 해당 연도 주요 계약 목록에 포함된 미국 조지아주 현대차 생산공장과 SK온·LG에너지솔루션 합작 배터리공장, 현대글로비스 관련 시설 등 4개 사업의 계약액은 총 37억9800만달러로 당시 전체 해외 수주액의 59....",
+      "url": "https://www.etoday.co.kr/news/view/2660073",
+      "decided_at": "2026-12-18T08:05:36.375685+09:00"
+    },
+    "feee89b35ea0": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "中 지리홀딩, 볼보카 벨기에·中 공장 2곳 활용 협상… 해외 전기차 확...",
+      "summary": "내연기관차와 전기차를 모두 생산하는 지리오토는 전기차 선두주자 BYD에 이어 중국 본토에서 두 번째로 큰 완성차 제조사다. 상하이의 독립 자동차 분석가 가오 셴은 “지리가 글로벌 확장 속도를 끌어올리는...",
+      "url": "https://www.g-enews.com/view.php?ud=2026121720381849400c8c1c064d_1",
+      "decided_at": "2026-12-18T08:07:14.468016+09:00"
+    },
+    "533ac9b97ad9": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "조성윤 랩앤피플 대표 “마그네슘 패치로 올리브영·日 약국 뚫었다…내...",
+      "summary": "랩앤피플은 마그네슘 자체 전기 발생 특성을 활용한 무전원 제품도 개발하고 있다. 외부 전원 없이 이온...",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=01948326645679832&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+      "decided_at": "2026-12-18T08:32:10.660410+09:00"
+    },
+    "5f6eab0d0add": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "AI가 흔드는 기업 보안체계…삼성SDS의 새 성장축 될까",
+      "summary": "LG에너지솔루션은 이달 외부 사이버 공격을 확인한 뒤 피해 확산을 막기 위해 전산 시스템을 차단하면서 전 세계 생산시설 15곳의 가동을 일시 중단했다. 지난해 9월 사이버 공격을 받은 영국 재규어랜드로버(JLR)는 약...",
+      "url": "https://www.kukinews.com/article/view/kuk202612170230?mtm_campaign=naver",
+      "decided_at": "2026-12-18T10:34:43.182916+09:00"
+    },
+    "8b41726c92ef": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "엘앤에프, 배터리 3사 수주 확보…LFP 12만톤 증설 속도",
+      "summary": "현재 북미 에너지저장장치(ESS) 시장을 대상으로 복수 고객사에 제품을 공급하고 있다. 대구 달성군 구지 국가산업단지 내 공장의 생산능력을 내년 상반기까지 연산 6만톤으로 확대하고, 추가 증설을 추진할 방침이다.",
+      "url": "https://www.etnews.com/20261211000208",
+      "decided_at": "2026-12-18T10:34:54.794710+09:00"
+    },
+    "c81cb2ef99a3": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "美 배터리·양극재 안보조사…포스코퓨처엠 기회와 위기",
+      "summary": "미국 정부가 수입 배터리와 양극재 등 핵심 소재 전반에 대한 국가안보 조사에 본격 착수하면서, 포항에... 조사 대상에는 전기차와 전력망·ESS용 배터리 완제품은 물론 양극재·음극재·전해질 등 핵심 소재와 인버터 등...",
+      "url": "https://www.kbmaeil.com/article/20261215500116",
+      "decided_at": "2026-12-18T10:38:14.629027+09:00"
+    },
+    "3b135e16d852": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "포스코퓨처엠 국내외 삼원계 양극재 공장 가동 차질, 엄기천 돌파구가 ...",
+      "summary": "그나마 국내에서는 에너지저장장치(ESS)용 리튬·인산·철(LFP) 양극재 사업 확장을 통해 생산 설비의 활용도를 높이려 하고 있지만 캐나다에서는 이렇다 할 대응책조차 내놓지 못하고 있다. 13일 관련 업계 취재를...",
+      "url": "https://www.businesspost.co.kr/BP?command=article_view&num=454194",
+      "decided_at": "2026-12-18T10:38:15.460513+09:00"
+    },
+    "563fd34977c5": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[단독] 유럽의회 잠정안, 배터리 부품은 '역내산'만 인정…한국 양극재...",
+      "summary": "집행위 초안은 전기차가 국가 지원 대상이 되려면 배터리를 제외한 부품의 최소 70%를 EU 내에서 생산해야 한다는 기준을 담았다. 집행위는 2024년 14.3%였던 제조업의 역내 국내총생산 비중을 2035년까지 20%로 높이겠다는...",
+      "url": "https://www.the-today.com/news/articleView.html?idxno=94966",
+      "decided_at": "2026-12-18T10:38:22.057047+09:00"
+    },
+    "f42ce5db65c7": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "배터리 소재사 ‘수주 잭팟’의 신기루 … 수십조 계약했지만 공급은 쥐...",
+      "summary": "2024년 체결한 1조8454억원 규모의 전기차용 하이니켈 양극재 공급계약은 아직 납품 실적이 없다. ...",
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/17/2026121750119.html",
+      "decided_at": "2026-12-18T10:38:25.118228+09:00"
+    },
+    "403d3368179e": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "순차입금 22조 부담 속에...SK이노, 인천석화 지분 절반 비톨에 매각",
+      "summary": "이번 결정은 SK이노베이션이 추진해 온 사업·재무구조 재편의 연장선에 있다. 한신평에 따르면 SK이노베이션은 지난해 하반기 이후 약 8조원의 자본 확충과 약 4조원의 자산 매각 등을 통해 순차입금을 지난해 6월 말...",
+      "url": "https://www.youthdaily.co.kr/news/article.html?no=231394",
+      "decided_at": "2026-12-21T09:08:30.823817+09:00"
+    },
+    "0409c2484ceb": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "'G90 시대' 저물고 'GV90' 뜬다…이재용 '1호 계약'으로 본 재계 '회장님...",
+      "summary": "GV90은 국산 최고급 전기 SUV라는 상징성에 더해 삼성SDI의 각형 배터리가 탑재된 모델이다. 지난달 10일부터 계약을 시작한 GV90과 최상위 모델 'GV90 네오룬'의 합산 계약 대수는 이미 1000대를 넘어섰다.",
+      "url": "https://www.greened.kr/news/articleView.html?idxno=358037",
+      "decided_at": "2026-12-21T09:08:35.115148+09:00"
+    },
+    "81c2b5b39066": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "[이 시각 세계] 방파제 무너지고 바닷물 덮치더니‥BYD 차량 255대 불타",
+      "summary": "며칠 전 하역된 중국 BYD 차량 4천여 대 가운데 약 320대가 피해를 입었는데요. 255대가 불에 탔고, 70대가량은 파도에 밀려 서로 부딪히면서 파손됐습니다.",
+      "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/10001985_37012.html",
+      "decided_at": "2026-12-21T09:08:36.881290+09:00"
+    },
+    "e05b14bf2f92": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[더벨][배터리 조달 청구서] 배터리 4사, 3년 FCF -41조…절반은 빚으로...",
+      "summary": "◇빚 22조로 메운 3년…순차입금 30조 돌파 SK온·삼성SDI·포스코퓨처엠·에코프로의 2023~2025년 누적 잉여현금흐름(FCF)은 -41조4202억원이다. SK온이 -23조5548억원으로 가장 컸고 삼성SDI(-10조6281억원)...",
+      "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612171048350760108729",
+      "decided_at": "2026-12-21T09:09:06.042867+09:00"
+    },
+    "a61da08f27d4": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "에코프로, AI 자율실험실 구축해 R&D 혁신",
+      "summary": "주력인 양극재는 적용처를 다변화한다. 기존 전기차용 삼원계 제품은 휴머노이드 로봇과 도심항공교통(UAM)...",
+      "url": "https://www.lcnews.co.kr/news/articleView.html?idxno=213250",
+      "decided_at": "2026-12-21T09:10:23.108472+09:00"
+    },
+    "bbedcb0a82f2": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "중국 배터리 11월 탑재 123.3GWh 돌파, LFP 점유율 88.2%·ESS 수출 급증",
+      "summary": "LFP 배터리 점유율 88.2% 돌파와 삼원계 배터리 위축 11월 전체 배터리 탑재량 123.3GWh 가운데 LFP 배터리 탑재량은 108.8GWh에 달해 지난해 같은 달보다 44.4%, 전달보다 26.0% 늘었다. 11월 한 달 동안 탑재된 LFP...",
+      "url": "https://www.g-enews.com/view.php?ud=2026121519565414112bd56fbc3c_1",
+      "decided_at": "2026-12-21T09:59:04.573699+09:00"
+    },
+    "593459daa292": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[단독] 북미 전기차 배터리 지각변동...日 파나소닉 한곳에 밀린 K배터리",
+      "summary": "LG에너지솔루션·SK온·삼성SDI 등 K배터리 3사의 합산 점유율은 50.0%에서 32.8%로 17.2%p 쪼그라들었다. 지난해엔 K배터리 3사가 17.9%p 앞섰던 점유율이 1년만에 9.5%p 차이로 파나소닉에 역전을 허용했다.",
+      "url": "https://sateconomy.co.kr/news/view/1065617798740156",
+      "decided_at": "2026-12-21T09:59:40.534088+09:00"
+    },
+    "a99b6274f45b": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "K배터리, 하루 종일 달리는 로보택시 노린다",
+      "summary": "◆ 장거리엔 삼원계, 도심엔 LFP로 승부 국내 배터리사에는 기존 주력인 삼원계에 더해 전기차용 리튬인산철(LFP) 배터리 공급 기회도 열리고 있다. 도심을 중심으로 운행하며 충·방전을 반복하는 로보택시에는...",
+      "url": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612170121&t=NN",
+      "decided_at": "2026-12-21T10:04:51.019029+09:00"
+    },
+    "25608d72e15a": {
+      "decision": "skip",
+      "strength": 0,
+      "title": "방산용 앰플전지부터 ESS까지…에스엠벡셀, 사업 다각화 주목",
+      "summary": "ESS 관련주로는 삼성SDI와 LG에너지솔루션 등을 비교 대상으로 볼 수 있다. 이들 기업은 배터리 셀과 에너지저장 솔루션 분야에서 사업을 전개하고 있다.",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=516008",
+      "decided_at": "2026-12-21T10:07:18.008241+09:00"
+    },
+    "f2b615474c58": {
+      "decision": "pick",
+      "strength": 2,
+      "title": "[2026결산/배터리] EV 보릿고개 뚫은 '북미 ESS' 승부수… K-배터리 3사 ...",
+      "summary": "포스코퓨처엠과 엘앤에프 등 국내 핵심 소재 기업들과 긴밀히 협력해 LFP 양극재 및 주요 소재의 현지 조달망을 구축함으로써 원산지 리스크를 해소하고 미국 인플레이션감축법(IRA)에 따른 첨단제조생산세액공제...",
+      "url": "https://www.ddaily.co.kr/page/view/2026121414362961844",
+      "decided_at": "2026-12-21T11:21:12.266063+09:00"
     }
   }
 }
