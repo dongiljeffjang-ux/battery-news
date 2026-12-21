@@ -1,0 +1,249 @@
+{
+  "companies": [
+    {
+      "name": "Albemarle",
+      "stage": "Mineral",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "SQM",
+      "stage": "Mineral",
+      "country": "Global"
+    },
+    {
+      "name": "Rio Tinto",
+      "stage": "Mineral",
+      "country": "Global"
+    },
+    {
+      "name": "BHP",
+      "stage": "Mineral",
+      "country": "Global"
+    },
+    {
+      "name": "Glencore",
+      "stage": "Mineral",
+      "country": "Global"
+    },
+    {
+      "name": "포스코퓨처엠",
+      "stage": "Material",
+      "country": "Korea"
+    },
+    {
+      "name": "에코프로",
+      "stage": "Material",
+      "country": "Korea"
+    },
+    {
+      "name": "엘앤에프",
+      "stage": "Material",
+      "country": "Korea"
+    },
+    {
+      "name": "Umicore",
+      "stage": "Material",
+      "country": "Europe"
+    },
+    {
+      "name": "BASF",
+      "stage": "Material",
+      "country": "Europe"
+    },
+    {
+      "name": "LG에너지솔루션",
+      "stage": "Cell",
+      "country": "Korea"
+    },
+    {
+      "name": "삼성SDI",
+      "stage": "Cell",
+      "country": "Korea"
+    },
+    {
+      "name": "SK온",
+      "stage": "Cell",
+      "country": "Korea"
+    },
+    {
+      "name": "CATL",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "BYD",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "Panasonic",
+      "stage": "Cell",
+      "country": "Japan"
+    },
+    {
+      "name": "CALB",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "Gotion",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "EVE Energy",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "SVOLT",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "Sunwoda",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "Envision AESC",
+      "stage": "Cell",
+      "country": "Japan"
+    },
+    {
+      "name": "Northvolt",
+      "stage": "Cell",
+      "country": "Europe"
+    },
+    {
+      "name": "Farasis",
+      "stage": "Cell",
+      "country": "China"
+    },
+    {
+      "name": "현대차",
+      "stage": "Automaker",
+      "country": "Korea"
+    },
+    {
+      "name": "기아",
+      "stage": "Automaker",
+      "country": "Korea"
+    },
+    {
+      "name": "Tesla",
+      "stage": "Automaker",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "GM",
+      "stage": "Automaker",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "Ford",
+      "stage": "Automaker",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "Volkswagen",
+      "stage": "Automaker",
+      "country": "Europe"
+    },
+    {
+      "name": "Toyota",
+      "stage": "Automaker",
+      "country": "Japan"
+    },
+    {
+      "name": "Mercedes-Benz",
+      "stage": "Automaker",
+      "country": "Europe"
+    },
+    {
+      "name": "BMW",
+      "stage": "Automaker",
+      "country": "Europe"
+    },
+    {
+      "name": "Stellantis",
+      "stage": "Automaker",
+      "country": "Europe"
+    },
+    {
+      "name": "Honda",
+      "stage": "Automaker",
+      "country": "Japan"
+    },
+    {
+      "name": "Nissan",
+      "stage": "Automaker",
+      "country": "Japan"
+    },
+    {
+      "name": "Renault",
+      "stage": "Automaker",
+      "country": "Europe"
+    },
+    {
+      "name": "Volvo Cars",
+      "stage": "Automaker",
+      "country": "Europe"
+    },
+    {
+      "name": "Rivian",
+      "stage": "Automaker",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "Lucid",
+      "stage": "Automaker",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "NIO",
+      "stage": "Automaker",
+      "country": "China"
+    },
+    {
+      "name": "XPeng",
+      "stage": "Automaker",
+      "country": "China"
+    },
+    {
+      "name": "Li Auto",
+      "stage": "Automaker",
+      "country": "China"
+    },
+    {
+      "name": "Geely",
+      "stage": "Automaker",
+      "country": "China"
+    },
+    {
+      "name": "성일하이텍",
+      "stage": "Recycle",
+      "country": "Korea"
+    },
+    {
+      "name": "에코프로씨엔지",
+      "stage": "Recycle",
+      "country": "Korea"
+    },
+    {
+      "name": "POSCO HY Clean Metal",
+      "stage": "Recycle",
+      "country": "Korea"
+    },
+    {
+      "name": "Li-Cycle",
+      "stage": "Recycle",
+      "country": "NorthAmerica"
+    },
+    {
+      "name": "Redwood Materials",
+      "stage": "Recycle",
+      "country": "NorthAmerica"
+    }
+  ]
+}

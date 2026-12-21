@@ -3,6 +3,7 @@
 """뉴스 수집 · 중복제거 · 권역·Application·소재 분류 · 요약 (규칙기반)."""
 
 import os
+import csv
 import re
 import sys
 import html
@@ -17,6 +18,7 @@ import requests
 import feedparser
 
 KST = dt.timezone(dt.timedelta(hours=9))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 제목 유사도 임계값. 높을수록 "거의 똑같아야" 중복으로 봄(보수적),
 # 낮을수록 "비슷하면" 중복으로 봄(적극적). 0.60 = 강하게 제거.
@@ -313,17 +315,31 @@ def company_terms(comp_dict: dict) -> tuple[list, list]:
     return list(dict.fromkeys(ko)), list(dict.fromkeys(en))
 
 
+def load_keywords(csv_path: str) -> tuple[list, list]:
+    """키워드 CSV(검색어, 언어) → (한국어 검색어, 영어 검색어). 빈 줄 · 중복은 버린다.
+    언어 칸이 비면 ko. utf-8-sig 라 엑셀이 저장한 BOM 도 받는다."""
+    ko, en = [], []
+    with open(csv_path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.reader(f):
+            if not row or not row[0].strip() or row[0].strip() == "검색어":
+                continue
+            lang = row[1].strip().lower() if len(row) > 1 else "ko"
+            (en if lang == "en" else ko).append(row[0].strip())
+    return list(dict.fromkeys(ko)), list(dict.fromkeys(en))
+
+
 def collect(cfg):
     """설정대로 수집 → 정규화된 신규 후보 리스트 반환 (중복 미적용)."""
     raw = []
     co_ko, co_en = company_terms(cfg.get("companies", {}))
+    kw_ko, kw_en = load_keywords(os.path.join(ROOT_DIR, cfg["keywords_csv"]))
     # 네이버: 한국어 키워드 + 회사명
     if cfg["sources"]["naver"].get("enabled"):
-        for kw in list(cfg.get("keywords", [])) + co_ko:
+        for kw in kw_ko + co_ko:
             raw += fetch_naver(kw, cfg["sources"]["naver"])
-    # 구글: 영어 키워드 (없으면 기본 keywords 사용) + 영문 회사명
+    # 구글: 영어 키워드 + 영문 회사명
     if cfg["sources"]["google"].get("enabled"):
-        en_kws = list(cfg.get("keywords_en") or cfg.get("keywords", [])) + co_en
+        en_kws = kw_en + co_en
         for kw in en_kws:
             raw += fetch_google(kw, cfg["sources"]["google"])
 

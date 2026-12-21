@@ -3,17 +3,10 @@
 #  운영자는 이 파일만 수정하면 됩니다.
 # ════════════════════════════════════════════════════════
 
-# ── 검색 키워드 (네이버/구글 뉴스 검색어) ──
-# 전기차 + ESS 등 배터리 시장 중심. 자유롭게 추가/삭제.
-keywords:
-  - "전기차 배터리"
-  - "ESS 에너지저장장치"
-  - "이차전지"
-  - "리튬이온 배터리"
-  - "양극재"
-  - "전고체 배터리"
-  - "배터리 재활용"
-  - "LFP 배터리"
+# ── 검색 키워드 ──
+# 키워드/keywords.csv 에 둔다 (검색어, 언어 ko=네이버 · en=구글). 엑셀로 열어 줄을 더하면 다음 수집부터 반영된다.
+#   회사명은 거기에도 적지 않는다 — companies 사전에서 자동으로 검색어가 된다(core.company_terms).
+keywords_csv: keywords/keywords.csv
 
 # ── 수집 옵션 ──
 sources:
@@ -385,3 +378,114 @@ scoring:
 blocked_sources:
   - "매일노동뉴스"
   - "labortoday"
+
+# ── 밸류체인 단계별 주요 기업 (기업 필터 · 기업 분류) ──
+# 키 = 단계, 값 = {회사 표준명: [본문에서 찾을 표기들]}
+companies:
+  Mineral:
+    Albemarle: ["Albemarle", "알버말"]
+    SQM: ["SQM"]
+    Rio Tinto: ["Rio Tinto", "리오틴토"]
+    BHP: ["BHP"]
+    Glencore: ["Glencore", "글렌코어"]
+  Material:
+    포스코퓨처엠: ["포스코퓨처엠", "포스코 퓨처엠", "POSCO Future M", "포스코케미칼"]
+    에코프로: ["에코프로", "EcoPro"]
+    엘앤에프: ["엘앤에프", "L&F"]
+    Umicore: ["Umicore", "유미코아"]
+    BASF: ["BASF"]
+  Cell:
+    LG에너지솔루션: ["LG에너지솔루션", "LG엔솔", "LG Energy Solution"]
+    삼성SDI: ["삼성SDI", "삼성 SDI"]
+    SK온: ["SK온", "SK On"]
+    CATL: ["CATL", "닝더스다이"]
+    BYD: ["BYD", "비야디"]
+    Panasonic: ["Panasonic", "파나소닉"]
+    CALB: ["CALB", "중항리튬"]
+    Gotion: ["Gotion", "궈쉬안"]
+    EVE Energy: ["EVE Energy", "이웨이리넝"]
+    SVOLT: ["SVOLT", "봉황 SVOLT"]
+    Sunwoda: ["Sunwoda", "선워다"]
+    Envision AESC: ["Envision AESC", "AESC"]
+    Northvolt: ["Northvolt", "노스볼트"]
+    Farasis: ["Farasis", "페이라시스"]
+  Automaker:
+    현대차: ["현대차", "현대자동차", "Hyundai"]
+    기아: ["기아", "Kia"]
+    Tesla: ["Tesla", "테슬라"]
+    GM: ["GM", "제너럴모터스"]
+    Ford: ["Ford", "포드"]
+    Volkswagen: ["Volkswagen", "폭스바겐"]
+    Toyota: ["Toyota", "도요타", "토요타"]
+    Mercedes-Benz: ["Mercedes-Benz", "메르세데스-벤츠", "벤츠"]
+    BMW: ["BMW"]
+    Stellantis: ["Stellantis", "스텔란티스"]
+    Honda: ["Honda", "혼다"]
+    Nissan: ["Nissan", "닛산"]
+    Renault: ["Renault", "르노"]
+    Volvo Cars: ["Volvo Cars", "볼보"]
+    Rivian: ["Rivian", "리비안"]
+    Lucid: ["Lucid", "루시드"]
+    NIO: ["NIO", "니오"]
+    XPeng: ["XPeng", "샤오펑"]
+    Li Auto: ["Li Auto", "리오토"]
+    Geely: ["Geely", "지리자동차"]
+  Recycle:
+    성일하이텍: ["성일하이텍"]
+    에코프로씨엔지: ["에코프로씨엔지"]
+    POSCO HY Clean Metal: ["HY Clean Metal", "하이클린메탈"]
+    Li-Cycle: ["Li-Cycle", "리사이클"]
+    Redwood Materials: ["Redwood"]
+
+# ── 기업 국가 (필터 드롭다운용) ──
+# 키 = companies 에 적은 회사 표준명, 값 = 본사 국가(Korea·China·Japan·NorthAmerica·Europe·Global)
+company_country:
+  포스코퓨처엠: Korea
+  에코프로: Korea
+  엘앤에프: Korea
+  Umicore: Europe
+  BASF: Europe
+  LG에너지솔루션: Korea
+  삼성SDI: Korea
+  SK온: Korea
+  CATL: China
+  BYD: China
+  Panasonic: Japan
+  현대차: Korea
+  기아: Korea
+  Tesla: NorthAmerica
+  GM: NorthAmerica
+  Ford: NorthAmerica
+  Volkswagen: Europe
+  Toyota: Japan
+  Albemarle: NorthAmerica
+  SQM: Global
+  Rio Tinto: Global
+  BHP: Global
+  Glencore: Global
+  성일하이텍: Korea
+  에코프로씨엔지: Korea
+  POSCO HY Clean Metal: Korea
+  Li-Cycle: NorthAmerica
+  Redwood Materials: NorthAmerica
+  CALB: China
+  Gotion: China
+  EVE Energy: China
+  SVOLT: China
+  Sunwoda: China
+  Envision AESC: Japan
+  Northvolt: Europe
+  Farasis: China
+  Mercedes-Benz: Europe
+  BMW: Europe
+  Stellantis: Europe
+  Honda: Japan
+  Nissan: Japan
+  Renault: Europe
+  Volvo Cars: Europe
+  Rivian: NorthAmerica
+  Lucid: NorthAmerica
+  NIO: China
+  XPeng: China
+  Li Auto: China
+  Geely: China
