@@ -4,9 +4,7 @@
 # ════════════════════════════════════════════════════════
 
 # ── 검색 키워드 ──
-# 키워드/keywords.csv 에 둔다 (검색어, 언어 ko=네이버 · en=구글). 엑셀로 열어 줄을 더하면 다음 수집부터 반영된다.
-#   회사명은 거기에도 적지 않는다 — companies 사전에서 자동으로 검색어가 된다(core.company_terms).
-keywords_csv: keywords/keywords.csv
+# collector/keywords.py 에 둔다 (KEYWORDS_KO=네이버 · KEYWORDS_EN=구글). 회사명은 거기에 적지 않는다 — companies 사전에서 자동으로 검색어가 된다(core.company_terms).
 
 # ── 수집 옵션 ──
 sources:
