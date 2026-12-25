@@ -1,6 +1,25 @@
 {
-  "updated_at": "2026-12-26T02:31:51.058573+09:00",
+  "updated_at": "2026-12-26T02:34:32.110057+09:00",
   "articles": [
+    {
+      "id": "f0d31359d9d4",
+      "title": "한겨울 ESS 배터리 온도 편차, 성능·열화에 영향",
+      "url": "https://www.vegannews.co.kr/news/article.html?no=430358",
+      "summary": "계통용 ESS 연구서 랙 위치별 온도 차 관찰 전력저장장치(ESS) 안에서 배터리 랙이나 모듈별 온도 차가 커지면 충·방전 조건과 열화 속도에도 차이가 생길 수 있다. 다만 온도 편차만으로 화재나 고장을 판정할...",
+      "region": "Global",
+      "application": "ESS",
+      "material": "CellPack",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS",
+      "published": "2026-12-26T02:28:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-26T02:34:18.291743+09:00"
+    },
     {
       "id": "297118f86451",
       "title": "채굴사 AI 용량 1.5GW 가동…라이엇은 계약 1,151MW 중 25MW만 임대료 낸...",
