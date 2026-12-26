@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-26T11:48:40.558146+09:00",
+  "updated_at": "2026-12-26T11:53:38.873752+09:00",
   "articles": [
+    {
+      "id": "61076729215c",
+      "title": "테슬라 사이버캡, 美 요금 기준 100㎞ 전기료 2800원",
+      "url": "https://www.g-enews.com/view.php?ud=20261226114223499a1f309431_1",
+      "summary": "미국 전기차 전문매체 EVXL은 지난 23일(이하 현지시각) 텍사스주 오스틴에서 촬영된 사이버캡의 차량 가격·에너지효율 표시표에 미국 환경보호청(EPA) 기준 복합 전비가 176MPGe로 기재됐다고 26일 보도했다. ...",
+      "region": "NorthAmerica",
+      "application": "EV",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "Tesla",
+          "stage": "Automaker"
+        }
+      ],
+      "hashtags": [
+        "테슬라"
+      ],
+      "score": 5,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기차",
+      "published": "2026-12-26T11:44:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-26T11:53:21.740192+09:00"
+    },
     {
       "id": "ccd7d8e6fee6",
       "title": "삼성전자 '더퍼스트룩'서 휴머노이드 로봇 2종 시연…K팝 댄스·전구 교...",
