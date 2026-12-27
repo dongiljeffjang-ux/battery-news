@@ -1,6 +1,225 @@
 {
-  "updated_at": "2026-12-27T11:15:58.074194+09:00",
+  "updated_at": "2026-12-27T11:25:13.111881+09:00",
   "articles": [
+    {
+      "id": "fbf662a6bae0",
+      "title": "[이번 주 분양 일정] 12월 다섯째 주 3432가구 청약…올해 마지막 분양",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612270339037600833",
+      "summary": "오창과학산업단지와 충북테크노파크, LG에너지솔루션 오창 에너지플랜트가 인근에 있다. 오창호수공원은 걸어서 이용할 수 있다.",
+      "region": "Korea",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "LG에너지솔루션",
+          "stage": "Cell"
+        }
+      ],
+      "hashtags": [
+        "LG에너지솔루션"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "LG에너지솔루션",
+      "published": "2026-12-27T11:22:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.760179+09:00"
+    },
+    {
+      "id": "c81b750a167b",
+      "title": "한국마사회, 노사 합동 안전관리 강화…우희종 회장 직접 현장 점검",
+      "url": "https://www.socialvalue.kr/news/view/1065579502643502",
+      "summary": "우희종 한국마사회장이 서울경마공원을 찾아 에너지저장장치(ESS)의 화재 위험을 점검하고 중대재해 예방을... ▲ 우희종 한국마사회장(가운데)이 ESS 설비 안전 점검을 하고 있다.",
+      "region": "Korea",
+      "application": "ESS",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "ESS",
+      "published": "2026-12-27T11:20:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.721745+09:00"
+    },
+    {
+      "id": "519f16e12106",
+      "title": "이재용, 새해 벽두 삼성 사장단 소집",
+      "url": "http://www.smedaily.co.kr/news/articleView.html?idxno=368077",
+      "summary": "만찬에는 전영현 삼성전자 디바이스솔루션(DS)부문장 부회장, 노태문 디바이스경험(DX)부문장 사장을 비롯해 최주선 삼성SDI 사장, 장덕현 삼성전기 사장, 이청 삼성디스플레이 사장 등 주요 계열사 경영진이 참석할...",
+      "region": "Korea",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "삼성SDI",
+          "stage": "Cell"
+        }
+      ],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "삼성SDI",
+      "published": "2026-12-27T11:18:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.761718+09:00"
+    },
+    {
+      "id": "fdc248409853",
+      "title": "서울시, ‘제야의 종’ 타종행사에 안전인력 1800명 투입ㆍ지하철 새벽...",
+      "url": "https://www.etoday.co.kr/news/view/2665419",
+      "summary": "심야 귀가를 위해 지하철 1~9호선과 우이신설선·신림선, 주변 시내버스 44개 노선은 1일 새벽 2시까지 연장 운행한다. 종각 인근 따릉이 대여소 15곳도 임시 폐쇄하고 공유 개인형 이동장치와 전기자전거 대여·반납을...",
+      "region": "Global",
+      "application": "Micromobility",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 3,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기버스",
+      "published": "2026-12-27T11:16:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.745825+09:00"
+    },
+    {
+      "id": "ec2b373730f5",
+      "title": "2027 붉은 양의 해 뜬다…보신각 '제야의 종' 타종행사",
+      "url": "https://news.tf.co.kr/read/life/2405570.htm",
+      "summary": "귀가 편의를 위해 지하철 1~9호선·우이신설선·신림선과 시내버스 44개 노선은 종착역·주요 정류소 기준 새벽 2시까지 연장 운행한다. 종각 인근 따릉이 대여소 15곳은 임시 폐쇄되며 공유 개인형 이동장치·전기자...",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 3,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기버스",
+      "published": "2026-12-27T11:16:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.745954+09:00"
+    },
+    {
+      "id": "fe1415f14611",
+      "title": "강남 심야 자율주행택시 호출 앱 3곳으로 확대…시민 일상 서비스 안착...",
+      "url": "https://www.etoday.co.kr/news/view/2665422",
+      "summary": "현대차는 앱 없이 QR코드 호출을 제공하고 내년 2분기 현장 호출 키오스크를 도입한다. 카카오모빌리티는 24시간 실시간 관제, 안전 하차 안내 등 레벨4 무인 자율주행 특화 기능을 단계 적용한다.",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "현대차",
+          "stage": "Automaker"
+        }
+      ],
+      "hashtags": [],
+      "score": 3,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "현대차",
+      "published": "2026-12-27T11:16:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.766552+09:00"
+    },
+    {
+      "id": "0ae88e4be81f",
+      "title": "서울 자율주행택시, 카카오T·티머니GO서도 호출…무료 탑승 혜택도",
+      "url": "https://www.sedaily.com/article/20131220?ref=naver",
+      "summary": "앞으로 서울 강남·서초 일대에서 운행하는 심야 자율주행택시를 기존 기존 현대자동차의 ‘셔클’뿐 아니라 카카오모빌리티의 ‘카카오T’, 티머니모빌리티의 ‘티머니GO’ 등 원하는 앱에서 골라 부를 수 있게...",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "현대차",
+          "stage": "Automaker"
+        }
+      ],
+      "hashtags": [],
+      "score": 3,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "현대차",
+      "published": "2026-12-27T11:16:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.766695+09:00"
+    },
+    {
+      "id": "1a7f405abcfd",
+      "title": "현대차·카카오·티머니, 심야 자율주행택시 호출 '3파전'",
+      "url": "https://news.tf.co.kr/read/life/2405519.htm",
+      "summary": "서울시, 강남·서초구 일대 택시 서비스 확대 서울시는 오는 28일부터 강남·서초구 일대에서 운행 중인 심야 자율주행택시 호출 서비스를 현대자동차의 '셔클', 카카오모빌리티의 '카카오T', 티머니모빌리티의 '티머니GO...",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "현대차",
+          "stage": "Automaker"
+        }
+      ],
+      "hashtags": [],
+      "score": 3,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "현대차",
+      "published": "2026-12-27T11:16:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.766829+09:00"
+    },
+    {
+      "id": "5b78331a28ac",
+      "title": "31일밤 정미년 맞이 보신각 타종…종각역 무정차 등 인파 관리",
+      "url": "https://www.yna.co.kr/view/AKR20261226033300004?input=1195m",
+      "summary": "이동장치와 전기자전거도 대여와 반납을 제한한다. 아울러 심야 행사 관람객의 귀가를 돕기 위해 지하철과 행사장 주변을 지나는 시내버스를 1일 오전 2시까지 연장 운행하고, 지하철은 막차가 종착역에 새벽 2시에...",
+      "region": "Global",
+      "application": "Micromobility",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 3,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "전기버스",
+      "published": "2026-12-27T11:15:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.746087+09:00"
+    },
+    {
+      "id": "f284f68a9648",
+      "title": "\"송곳 검증·입법 성과\"... 배준영, 2년 연속 국정감사 '국리민복상' 수...",
+      "url": "https://www.tournews21.com/news/articleView.html?idxno=151195",
+      "summary": "책임 소재 등을 집중 점검했다. 국정감사에서 제기한 대안은 입법과 민생 세제 성과로 결실을 맺었다.",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "배터리 소재",
+      "published": "2026-12-27T11:10:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.740536+09:00"
+    },
     {
       "id": "bde2ea85b8e2",
       "title": "한국마사회, 안전보건 협의체 개최…서울경마공원 ESS 합동안전점검",
@@ -4739,6 +4958,32 @@
       "published": "2026-12-27T05:00:00+09:00",
       "screened": "unknown",
       "collected_at": "2026-12-27T11:11:33.319125+09:00"
+    },
+    {
+      "id": "e9802240495c",
+      "title": "Tesla Got a Cybercab “Out to a Regular Person Before 2027,” and Bears Lost a Talking Point - TIKR.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN2JHcFpYSWxqTWtfcUIwU0VNQjc4OUVqc0c4Yi1fR3ZRZEZHWlhmWnIxYzROYl8wVWNBWVlaYk9aTnpIbjJ3V29ycXMxLWRDcENwc2FicGdBLUpzMy05alhJNmRFaUl0Q0NqMDdmNDRrM2E0LWZFTEdQcGJxdVJEbzJROWVucnZtQkJiVFIzdnpGbnlhUkVpWEpneG80STRHdGFKYjNLdktzeUNJWjJQM2plRE53VlU?oc=5",
+      "summary": "Tesla Got a Cybercab “Out to a Regular Person Before 2027,” and Bears Lost a Talking Point  TIKR.com",
+      "region": "NorthAmerica",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "Tesla",
+          "stage": "Automaker"
+        }
+      ],
+      "hashtags": [
+        "테슬라"
+      ],
+      "score": 4,
+      "source": "구글",
+      "lang": "en",
+      "keyword": "Tesla",
+      "published": "2026-12-27T04:57:23+09:00",
+      "screened": "unknown",
+      "collected_at": "2026-12-27T11:24:59.776810+09:00"
     },
     {
       "id": "e910c8e9b745",
