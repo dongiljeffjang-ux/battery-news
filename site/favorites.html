@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>즐겨찾기 기사</title>
+<style>
+  :root{--ink:#152319;--muted:#6b7a70;--line:#dfe6e1;--accent:#2f7d5b;--bg:#f5f7f6;--panel:#fff;--star:#d99a00}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#152319;color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:16px}
+  header h1{margin:0;font-size:18px}
+  header a{color:#bfe3d0;font-size:13px}
+  main{max-width:900px;margin:0 auto;padding:16px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .bar input,.bar select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font:inherit}
+  .bar input[type=search]{flex:1 1 220px}
+  .count{font-size:12px;color:var(--muted)}
+  .art{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:10px}
+  .art a{color:var(--ink);font-weight:600;text-decoration:none}
+  .art a:hover{text-decoration:underline}
+  .art .sm{color:#3a4a40;margin:6px 0}
+  .art .info{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px}
+  .starbtn{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--star);align-self:start}
+  .empty{color:var(--muted);padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>즐겨찾기 기사</h1>
+  <a href="./">← 뉴스 목록</a>
+</header>
+<main>
+  <div class="bar">
+    <input type="search" id="q" placeholder="제목·요약 검색">
+    <select id="order" aria-label="정렬">
+      <option value="starred">별표한 순</option>
+      <option value="published">기사 날짜순</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+// 즐겨찾기는 data/favorites.json 한 곳에서만 읽는다. 제목·요약·링크가 행에 들어 있어 news.json 은 읽지 않는다.
+const FAVORITES_URL = "../data/favorites.json";
+
+let ITEMS = [];   // [{id, title, summary, url, source, published, starred_at}]
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const when = iso => (iso || "").slice(0, 16).replace("T", " ");
+
+function visible() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const key = document.getElementById("order").value === "published" ? "published" : "starred_at";
+  return ITEMS.filter(r => !q || `${r.title} ${r.summary}`.toLowerCase().includes(q))
+    .sort((a, b) => (b[key] || "").localeCompare(a[key] || ""));
+}
+
+function card(r) {
+  return `<div class="art">
+    <div>
+      <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
+      <div class="sm">${esc(r.summary)}</div>
+      <div class="info"><span>${esc(when(r.published))}</span><span>${esc(r.source)}</span><span>별표 ${esc(when(r.starred_at))}</span></div>
+    </div>
+    <button class="starbtn" data-id="${esc(r.id)}" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">★</button>
+  </div>`;
+}
+
+function render() {
+  const rows = visible();
+  document.getElementById("count").textContent = `${rows.length}건` + (rows.length < ITEMS.length ? ` / 전체 ${ITEMS.length}건` : "");
+  const list = document.getElementById("list");
+  list.innerHTML = rows.length ? rows.map(card).join("")
+    : `<div class="empty">${ITEMS.length ? "조건에 맞는 기사가 없습니다." : "아직 별표한 기사가 없습니다. 뉴스 목록에서 기사 옆 ☆ 를 눌러 보세요."}</div>`;
+  list.querySelectorAll(".starbtn").forEach(b => b.onclick = () => unstar(b.dataset.id));
+}
+
+async function unstar(id) {
+  try {
+    const r = await fetch("/api/favorites", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, starred: false }) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) {
+    alert("저장하지 못했습니다. site/serve.py 로 연 페이지인지 확인하세요 (정적 서버로 열면 저장이 안 됩니다).");
+    return;
+  }
+  ITEMS = ITEMS.filter(r => r.id !== id);
+  render();
+}
+
+document.getElementById("q").oninput = render;
+document.getElementById("order").onchange = render;
+
+fetch(FAVORITES_URL + "?t=" + Date.now(), { cache: "no-store" })
+  .then(r => r.status === 404 ? { items: {} } : r.ok ? r.json() : Promise.reject(r.status))   // 파일이 아직 없으면 별표가 없는 것이다
+  .then(f => {
+    ITEMS = Object.entries(f.items || {}).map(([id, v]) => ({ id, ...v }));
+    render();
+  })
+  .catch(() => {
+    document.getElementById("list").innerHTML =
+      `<div class="empty">즐겨찾기를 불러오지 못했습니다. 파일을 직접 열지 말고 site/serve.py 로 띄운 뒤 http://127.0.0.1:8000/site/favorites.html 로 여세요.</div>`;
+  });
+</script>
+</body>
+</html>

@@ -40,6 +40,9 @@
   .pref .pnote{flex:1 1 260px;min-width:200px;font:12px/1.4 inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
   .pref .pnote.saved{border-color:var(--accent)}
   .pstate{font-size:12px;color:var(--muted);margin-left:4px}
+  .starbtn{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#b8c2bc;padding:0 2px}
+  .starbtn.on{color:#d99a00}
+  .art .titleRow{display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
   @media(max-width:800px){main{grid-template-columns:1fr}}
 </style>
 </head>
@@ -47,7 +50,7 @@
 <header>
   <h1>배터리 시장 뉴스</h1>
   <div class="meta" id="meta">불러오는 중…</div>
-  <div class="meta"><a href="picks.html" style="color:#bfe3d0">★ 내가 고른 기사 모아 보기</a></div>
+  <div class="meta"><a href="favorites.html" style="color:#bfe3d0">★ 즐겨찾기 기사 모아 보기</a></div>
 </header>
 <main>
   <aside>
@@ -92,6 +95,7 @@ const NEWS_URL = "../data/news.json";
 const RANKED_URL = "../data/ranked.json";
 const COMPANIES_URL = "../data/companies.json";
 const PREFS_URL = "../data/prefs.json";
+const FAVORITES_URL = "../data/favorites.json";
 
 const STAGES = [["Mineral","원료"],["Material","소재·경쟁사"],["Cell","셀사"],["Automaker","완성차"],["Recycle","재활용"]];
 const COUNTRIES = [["Korea","한국"],["China","중국"],["Japan","일본"],["NorthAmerica","북미"],["Europe","유럽"],["Global","글로벌"]];
@@ -100,7 +104,7 @@ const MAT_KO = {Cathode:"양극재",Anode:"음극재",ElyteSep:"전해질·분�
 const STAGE_KO = Object.fromEntries(STAGES);
 const COUNTRY_KO = Object.fromEntries(COUNTRIES);
 
-let ALL = [], RANKED = {}, COMPANIES = [], COUNTRY_OF = {}, PREFS = {};
+let ALL = [], RANKED = {}, COMPANIES = [], COUNTRY_OF = {}, PREFS = {}, FAVS = new Set();
 let view = "top", period = "day", selected = new Set();
 let fStage = "all", fCountry = "all", fComp = "all", fApp = "all", fMat = "all", query = "";
 
@@ -180,7 +184,8 @@ function card(a, rank) {
   return `<div class="art">
     <div class="rank">${rank ? rank + "." : ""}<br><input type="checkbox" data-id="${id}" ${checked} aria-label="선택"></div>
     <div>
-      <div><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></div>
+      <div class="titleRow"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
+        <button class="starbtn ${FAVS.has(a.id) ? "on" : ""}" data-star="${id}" title="즐겨찾기" aria-label="즐겨찾기">${FAVS.has(a.id) ? "★" : "☆"}</button></div>
       <div class="sm">${esc(a.summary)}</div>
       <div class="info"><span>${esc((a.published || "").slice(0, 16).replace("T", " "))}</span><span>${esc(a.source)}</span>${aiBadge}${app}${mat}${comps}</div>
       <div class="pref">
@@ -213,11 +218,29 @@ function render() {
     updateSelBtn();
   });
   list.querySelectorAll("button[data-pref]").forEach(b => b.onclick = () => savePref(b.dataset.id, b.dataset.pref));
+  list.querySelectorAll("button[data-star]").forEach(b => b.onclick = () => toggleStar(b));
   list.querySelectorAll("input.pnote").forEach(inp => {
     inp.onchange = () => saveNote(inp);   // 칸을 벗어나거나 Enter 를 치면 change 가 나 저장된다
     inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); };
   });
   updateSelBtn();
+}
+
+// 즐겨찾기: 판정(P/p/s)과 무관한 별개 표시다. 저장은 site/serve.py 가 data/favorites.json 에 쓴다.
+// 목록 전체를 다시 그리지 않고 눌린 별만 바꿔, 입력 중인 의견칸을 잃지 않는다.
+async function toggleStar(btn) {
+  const id = btn.dataset.star;
+  const starred = !FAVS.has(id);
+  try {
+    const r = await fetch("/api/favorites", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, starred }) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) {
+    alert("즐겨찾기를 저장하지 못했습니다. site/serve.py 로 연 페이지인지 확인하세요 (정적 서버로 열면 저장이 안 됩니다).");
+    return;
+  }
+  starred ? FAVS.add(id) : FAVS.delete(id);
+  btn.classList.toggle("on", starred);
+  btn.textContent = starred ? "★" : "☆";
 }
 
 // 의견 저장: 판정은 건드리지 않고 note 만 붙인다. 다시 그리지 않아 입력 중인 다른 칸을 잃지 않는다.
@@ -344,8 +367,9 @@ const getJson = (url, fallback) => fetch(url + "?t=" + Date.now(), { cache: "no-
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .catch(() => fallback);
 
-Promise.all([getJson(NEWS_URL, null), getJson(RANKED_URL, {}), getJson(COMPANIES_URL, {companies: []}), getJson(PREFS_URL, {decisions: {}})])
-  .then(([news, ranked, comps, prefs]) => {
+Promise.all([getJson(NEWS_URL, null), getJson(RANKED_URL, {}), getJson(COMPANIES_URL, {companies: []}), getJson(PREFS_URL, {decisions: {}}), getJson(FAVORITES_URL, {items: {}})])
+  .then(([news, ranked, comps, prefs, favs]) => {
+    FAVS = new Set(Object.keys((favs && favs.items) || {}));
     if (!news) throw new Error("news");
     ALL = (news.articles || []).filter(a => a.url && a.title);
     RANKED = ranked || {};

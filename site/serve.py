@@ -2,11 +2,12 @@
 
   POST /api/prefs   {"id", "decision": "pick"|"skip"|"clear", "strength": 0|1|2}  → data/prefs.json 에 쓴다
                     {"id", "decision": "note", "note": "<의견>"}  → 이미 판정한 기사에 의견을 붙인다(빈 문자열이면 지움)
+  POST /api/favorites {"id", "starred": true|false}  → data/favorites.json 에 별표를 달고 뗀다(AI 학습과 무관)
   POST /api/digest  {"ids": [...]}  → P-GPT 로 슬라이드 문체 요약을 받는다 (site/digest_api.py)
   POST /api/refresh → collector/run.py --no-mail 을 백그라운드로 띄운다 (이미 돌면 그 상태를 낸다)
   GET  /api/refresh/status → {"state": "idle"|"running"|"done"|"failed", "returncode", "tail"}
 
-쓰기는 collector/prefs.py 의 record · save_prefs 만 쓴다. 갱신은 collector/run.py 만 띄운다.
+쓰기는 collector/prefs.py · favorites.py 의 함수만 쓴다. 갱신은 collector/run.py 만 띄운다.
 127.0.0.1 에만 묶는다 — 이 PC 밖에서는 쓸 수 없다.
 실행: python site/serve.py  →  http://127.0.0.1:8000/site/
 """
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "collector"))
 sys.path.insert(0, str(ROOT))  # adapters 패키지를 찾는다
 import prefs as prefmod  # noqa: E402
+import favorites as favmod  # noqa: E402
 import digest_api  # noqa: E402  (같은 폴더 — 표준 라이브러리 site 와 이름이 겹쳐 패키지로 부르지 않는다)
 
 NEWS_PATH = ROOT / "data" / "news.json"
@@ -90,6 +92,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/api/prefs":
             return self._prefs()
+        if self.path == "/api/favorites":
+            return self._favorites()
         if self.path == "/api/digest":
             return self._digest()
         if self.path == "/api/refresh":
@@ -106,6 +110,24 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as e:  # 게이트웨이 오류는 화면에 그대로 알린다
             return self._send_json(502, {"error": "digest_failed", "detail": str(e)})
         return self._send_json(200, {"items": items})
+
+    def _favorites(self):
+        try:
+            req = self._read_json()
+            article_id = str(req["id"])
+            starred = bool(req["starred"])
+        except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+            return self._send_json(400, {"error": "bad_request"})
+        favs = favmod.load_favorites()
+        if starred:
+            article = find_article(article_id)
+            if article is None:
+                return self._send_json(404, {"error": "unknown_article"})
+            favmod.star(favs, article)
+        else:
+            favmod.unstar(favs, article_id)
+        favmod.save_favorites(favs)
+        return self._send_json(200, {"ok": True, "count": len(favs["items"])})
 
     def _prefs(self):
         try:
