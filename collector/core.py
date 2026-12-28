@@ -264,8 +264,9 @@ def fetch_naver(keyword, cfg):
 
 
 # ───────── 소스: 구글 ─────────
-def fetch_google(keyword, cfg):
-    q = quote(f"{keyword} when:2d")
+def fetch_google(keyword, cfg, max_age_days=2):
+    """max_age_days 는 구글 검색의 when: 범위다 — within_age 와 같은 값을 받아 두 곳이 어긋나지 않게 한다."""
+    q = quote(f"{keyword} when:{int(max_age_days)}d")
     rss = (f"https://news.google.com/rss/search?q={q}"
            f"&hl={cfg.get('hl','ko')}&gl={cfg.get('gl','KR')}"
            f"&ceid={cfg.get('ceid','KR:ko')}")
@@ -319,6 +320,7 @@ def company_terms(comp_dict: dict) -> tuple[list, list]:
 def collect(cfg):
     """설정대로 수집 → 정규화된 신규 후보 리스트 반환 (중복 미적용)."""
     raw = []
+    max_age = cfg.get("max_age_days", 2)
     co_ko, co_en = company_terms(cfg.get("companies", {}))
     kw_ko = list(dict.fromkeys(keywords.KEYWORDS_KO))
     kw_en = list(dict.fromkeys(keywords.KEYWORDS_EN))
@@ -330,7 +332,7 @@ def collect(cfg):
     if cfg["sources"]["google"].get("enabled"):
         en_kws = kw_en + co_en
         for kw in en_kws:
-            raw += fetch_google(kw, cfg["sources"]["google"])
+            raw += fetch_google(kw, cfg["sources"]["google"], max_age)
 
     app_dict = cfg.get("application", {})
     mat_dict = cfg.get("material", {})
@@ -341,7 +343,6 @@ def collect(cfg):
     scoring = cfg.get("scoring", {})
     blocked = cfg.get("blocked_sources", [])
     cfg_sum = cfg.get("summary", {})
-    max_age = cfg.get("max_age_days", 2)
 
     # 1단계: URL 기준 중복 제거 + 기간 필터
     by_url, seen = [], set()
