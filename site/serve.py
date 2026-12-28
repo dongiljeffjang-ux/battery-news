@@ -1,6 +1,7 @@
 """사이트 서버: 저장소 루트의 정적 파일을 내고, 화면의 입력을 받는다.
 
   POST /api/prefs   {"id", "decision": "pick"|"skip"|"clear", "strength": 0|1|2}  → data/prefs.json 에 쓴다
+                    {"id", "decision": "note", "note": "<의견>"}  → 이미 판정한 기사에 의견을 붙인다(빈 문자열이면 지움)
   POST /api/digest  {"ids": [...]}  → P-GPT 로 슬라이드 문체 요약을 받는다 (site/digest_api.py)
   POST /api/refresh → collector/run.py --no-mail 을 백그라운드로 띄운다 (이미 돌면 그 상태를 낸다)
   GET  /api/refresh/status → {"state": "idle"|"running"|"done"|"failed", "returncode", "tail"}
@@ -118,6 +119,9 @@ class Handler(SimpleHTTPRequestHandler):
         prefs = prefmod.load_prefs()
         if decision == "clear":
             prefs["decisions"].pop(article_id, None)
+        elif decision == "note":
+            if not prefmod.set_note(prefs, article_id, str(req.get("note", ""))):
+                return self._send_json(404, {"error": "not_decided"})
         elif decision in ("pick", "skip"):
             article = find_article(article_id)
             if article is None:

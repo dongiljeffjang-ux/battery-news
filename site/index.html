@@ -37,6 +37,8 @@
   .pref{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
   .pref button{font:12px/1 inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer}
   .pref button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .pref .pnote{flex:1 1 260px;min-width:200px;font:12px/1.4 inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+  .pref .pnote.saved{border-color:var(--accent)}
   .pstate{font-size:12px;color:var(--muted);margin-left:4px}
   @media(max-width:800px){main{grid-template-columns:1fr}}
 </style>
@@ -185,6 +187,7 @@ function card(a, rank) {
         <button data-pref="1" data-id="${id}" class="${d?.decision === "pick" && d.strength === 1 ? "on" : ""}">p 좋음</button>
         <button data-pref="skip" data-id="${id}" class="${d?.decision === "skip" ? "on" : ""}">s 거름</button>
         ${state ? `<span class="pstate">현재: ${state}</span>` : ""}
+        ${d ? `<input class="pnote" data-id="${id}" maxlength="200" value="${esc(d.note || "")}" placeholder="이유·의견 (예: 계약 규모가 없어 약함) — Enter 로 저장">` : ""}
       </div>
     </div>
   </div>`;
@@ -209,7 +212,25 @@ function render() {
     updateSelBtn();
   });
   list.querySelectorAll("button[data-pref]").forEach(b => b.onclick = () => savePref(b.dataset.id, b.dataset.pref));
+  list.querySelectorAll("input.pnote").forEach(inp => {
+    inp.onchange = () => saveNote(inp);   // 칸을 벗어나거나 Enter 를 치면 change 가 나 저장된다
+    inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); };
+  });
   updateSelBtn();
+}
+
+// 의견 저장: 판정은 건드리지 않고 note 만 붙인다. 다시 그리지 않아 입력 중인 다른 칸을 잃지 않는다.
+async function saveNote(inp) {
+  const id = inp.dataset.id;
+  try {
+    const r = await fetch("/api/prefs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, decision: "note", note: inp.value }) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) {
+    alert("의견을 저장하지 못했습니다. site/serve.py 로 연 페이지인지 확인하세요.");
+    return;
+  }
+  if (PREFS[id]) PREFS[id].note = inp.value.trim();
+  inp.classList.add("saved");
 }
 
 // 선호 저장: 같은 버튼을 다시 누르면 지운다. 저장은 site/serve.py 가 data/prefs.json 에 쓴다.
@@ -228,7 +249,7 @@ async function savePref(id, kind) {
     return;
   }
   if (same) delete PREFS[id];
-  else PREFS[id] = { decision: body.decision, strength: body.strength || 0 };
+  else PREFS[id] = { decision: body.decision, strength: body.strength || 0, note: cur?.note || "" };
   render();
 }
 
@@ -328,7 +349,7 @@ Promise.all([getJson(NEWS_URL, null), getJson(RANKED_URL, {}), getJson(COMPANIES
     ALL = (news.articles || []).filter(a => a.url && a.title);
     RANKED = ranked || {};
     PREFS = Object.fromEntries(Object.entries((prefs && prefs.decisions) || {})
-      .map(([id, d]) => [id, { decision: d.decision, strength: d.strength || 0 }]));
+      .map(([id, d]) => [id, { decision: d.decision, strength: d.strength || 0, note: d.note || "" }]));
     COMPANIES = comps.companies || [];
     COUNTRY_OF = Object.fromEntries(COMPANIES.map(c => [c.name, c.country]));
     const ref = refDate();

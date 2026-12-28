@@ -42,7 +42,8 @@ def _load_prompt() -> dict:
 def _fmt_example(r: dict) -> str:
     tag = "고름(강)" if r["decision"] == "pick" and r["strength"] >= 2 else (
         "고름" if r["decision"] == "pick" else "거름")
-    return f"- [{tag}] {r['title']} :: {r['summary'][:SUMMARY_CHARS]}"
+    note = f"\n  사용자 의견: {r['note']}" if r.get("note") else ""
+    return f"- [{tag}] {r['title']} :: {r['summary'][:SUMMARY_CHARS]}{note}"
 
 
 def _fmt_candidate(a: dict) -> str:
