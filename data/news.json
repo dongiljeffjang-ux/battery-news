@@ -1,6 +1,32 @@
 {
-  "updated_at": "2027-01-02T12:07:23.079996+09:00",
+  "updated_at": "2027-01-02T12:18:04.734380+09:00",
   "articles": [
+    {
+      "id": "ee4bca6b6f4e",
+      "title": "[CEO 위클리] 삼성전자 이재용 2일 사장단과 신년 만찬…신세계 정용진...",
+      "url": "https://www.seoultimes.news/news/article.html?no=2000104273",
+      "summary": "■ 신년 만찬·단체장 취임·차기 추천…새해 여는 CEO들=이재용 삼성전자 회장이 여는 만찬에는 전영현 삼성전자 부회장과 노태문 삼성전자 사장, 최주선 삼성SDI 사장, 장덕현 삼성전기 사장, 이청 삼성디스플레이...",
+      "region": "Korea",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [
+        {
+          "name": "삼성SDI",
+          "stage": "Cell"
+        }
+      ],
+      "hashtags": [
+        "삼성SDI"
+      ],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "삼성SDI",
+      "published": "2027-01-02T12:10:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2027-01-02T12:17:19.990389+09:00"
+    },
     {
       "id": "8085eb5c690b",
       "title": "[직썰 2027 전망] 보안 투자 확대에 AI 특수까지…정보보호업계 성장 기...",
@@ -115,6 +141,25 @@
       "published": "2027-01-02T12:00:00+09:00",
       "screened": "unknown",
       "collected_at": "2027-01-02T12:03:05.403934+09:00"
+    },
+    {
+      "id": "9b85b2a75053",
+      "title": "[신년기획 / 붉은 양의 승부사들 ⑤] AI에 사활 건 67년생 CEO, 숫자로 답...",
+      "url": "https://www.seoulfn.com/news/articleView.html?idxno=647471",
+      "summary": "대규모 수주계약을 체결하더라도 고객사의 데이터센터 건설과 전력망 연결, 장비 설치 및 시운전 일정에 따라 매출 발생 시기가 달라질 수 있다. 생산설비와 현지 서비스망을 확대하는 데 필요한 비용도 고려해야...",
+      "region": "Global",
+      "application": "ESS",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 4,
+      "source": "네이버",
+      "lang": "ko",
+      "keyword": "데이터센터 전력",
+      "published": "2027-01-02T12:00:00+09:00",
+      "screened": "unknown",
+      "collected_at": "2027-01-02T12:17:19.872113+09:00"
     },
     {
       "id": "d3fc925cdbde",
@@ -4142,6 +4187,25 @@
       "published": "2027-01-02T07:01:00+09:00",
       "screened": "unknown",
       "collected_at": "2027-01-02T12:03:05.344112+09:00"
+    },
+    {
+      "id": "7307b8a108a9",
+      "title": "AI Car Adviser Builds SUV Quotes for Buyers on a 40 Million Won Budget - Seoul Economic Daily",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMU9RSGVsQjRXRnNRcjFCYmR3WTVxMWxOc21zV1NDZnFKYzFpUVNuWDZ4RDI1UGZOc1dFSzNRaUx5VWVVY3BpLWNNU1RVVHhIa0JseXBQZm9MWUVNenBZYzFUZC1fZXRSaVRPcHhHaWh4RzRnTExFS0hwdVg5Ty1MTmJaMmIydUFrTHBSd2NvZXREMlFmVkRCd0JpbnhmYk9jZkV2eg?oc=5",
+      "summary": "AI Car Adviser Builds SUV Quotes for Buyers on a 40 Million Won Budget  Seoul Economic Daily",
+      "region": "Global",
+      "application": "Etc",
+      "material": "Etc",
+      "celltypes": [],
+      "companies": [],
+      "hashtags": [],
+      "score": 3,
+      "source": "구글",
+      "lang": "en",
+      "keyword": "electric vehicle",
+      "published": "2027-01-02T07:00:30+09:00",
+      "screened": "unknown",
+      "collected_at": "2027-01-02T12:17:20.058648+09:00"
     },
     {
       "id": "4c26cfa0d116",
